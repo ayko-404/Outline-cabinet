@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Районный атлас · Пинчик</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<header>
+  <img src="../pinchik.svg" width="116" alt="Пинчик">
+  <nav><a href="#spots">Иллюстрации</a><a href="#compare">В кабинете</a></nav>
+</header>
+<main>
+<section class="spread">
+  <div class="intro">
+    <div class="tag">Визуальная концепция</div>
+    <h1>Районный <br><i>атлас</i></h1>
+    <p>Путь от точки на карте до двери кофейни. Кадр выглядит как плёночный снимок. Поверх него красной краской проложен маршрут.</p>
+  </div>
+  <figure class="cafe">
+    <a href="coffee.webp"><img src="coffee.webp" alt="Красная линия на тротуаре ведёт к двери угловой кофейни" width="1122" height="1402"></a>
+    <figcaption>Кофейня на углу</figcaption>
+  </figure>
+  <figure class="flowers">
+    <a href="flowers.webp"><img src="flowers.webp" alt="Карта на старом мониторе среди ромашек" width="1536" height="1024"></a>
+    <figcaption>Цветочная лавка</figcaption>
+  </figure>
+</section>
+<section class="sources">
+  <h2>Значки площадок</h2>
+  <div><p>Метка и линия связывают кадры. Знаки площадок оставим у отзывов, чтобы сразу было видно, откуда они пришли.</p>
+    <div class="brand"><span><img src="../icons/sources/yandex-maps.png" alt="">Яндекс Карты</span><span><img src="../icons/sources/google-maps.png" alt="">Google Карты</span></div>
+  </div>
+</section>
+<section id="spots">
+  <div class="head">
+    <div><div class="tag">Печатная графика</div><h2>Состояния кабинета</h2></div>
+    <div role="group" aria-label="Фон иллюстраций" data-key="tone"><button aria-pressed="true" value="day">Светлый</button><button aria-pressed="false" value="night">Тёмный</button></div>
+  </div>
+  <p>В кабинете кофейня превращается в маленькую витрину. Нажмите на любой рисунок, чтобы скачать его без фона.</p>
+  <div id="grid" data-tone="day"></div>
+</section>
+<section id="compare">
+  <div class="head">
+    <div><div class="tag">Примерка</div><h2>На экранах Пинчика</h2></div>
+    <div role="group" aria-label="Стиль" data-key="style"><button aria-pressed="true" value="new">Атлас</button><button aria-pressed="false" value="old">Сейчас</button></div>
+  </div>
+  <div class="tabs" role="group" aria-label="Экран" data-key="screen"><button aria-pressed="true" value="signup">Регистрация</button><button aria-pressed="false" value="orgs">Организация</button></div>
+  <picture><source media="(max-width:640px)" srcset="signup-375-new.jpg"><img id="shot" src="signup-1440-new.jpg" alt="Регистрация, Атлас" loading="lazy"></picture>
+</section>
+</main>
+<footer><a href="https://www.krea.ai/moodboards?share=43a77733-47dc-4e2b-9bf3-bedfa207b646">Мудборд Cyber Zine ↗</a><a href="#top">Наверх ↑</a></footer>
+<script>
+const data=[
+  ['shop','Витрина с меткой','Добавьте организацию','Для начала нужна ссылка на карточку в Яндекс Картах.'],
+  ['search','Карта под лупой','Место не найдено','Проверьте ссылку на карточку организации.'],
+  ['audit','Песочные часы на мониторе','Проверяем карточку','Смотрим, что можно улучшить.'],
+  ['review','Конверт со звездой','Отзывов пока нет','Первый отзыв появится здесь.'],
+  ['lost','Отключённый провод','Нет соединения','Проверьте интернет и попробуйте ещё раз.'],
+  ['success','Принтер с галочкой','Отчёт готов','Посмотрите, что изменилось за неделю.']
+]
+const grid=document.querySelector('#grid')
+for(const [file,alt,title,desc] of data) {
+  grid.insertAdjacentHTML('beforeend','<article><a download href="'+file+'.webp" aria-label="Скачать рисунок «'+alt+'»"><img width="154" height="154" src="'+file+'.webp" alt="'+alt+'"></a><h3>'+title+'</h3><p>'+desc+'</p></article>')
+}
+const state={style:'new',screen:'signup',tone:'day'}
+for(const group of document.querySelectorAll('[data-key]')){
+  group.addEventListener('click',e=>{
+    if(!e.target.matches('button'))return
+    for(const button of group.children)button.setAttribute('aria-pressed',String(button===e.target))
+    state[group.dataset.key]=e.target.value
+    if(group.dataset.key==='tone'){ grid.dataset.tone=state.tone;return }
+    const shot=document.querySelector('#shot')
+    shot.previousElementSibling.srcset=state.screen+'-375-'+state.style+'.jpg'
+    shot.src=state.screen+'-1440-'+state.style+'.jpg'
+    shot.alt=[...document.querySelectorAll('#compare [aria-pressed=true]')].map(b=>b.textContent).reverse().join(', ')
+  })
+}
+</script>
+</body>
+</html>
