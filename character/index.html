@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Пинчик · Свой в районе</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="marker.css">
+</head>
+<body>
+<header>
+  <img src="../pinchik.svg" width="116" alt="Пинчик">
+  <nav><a href="#spots">Иллюстрации</a><a href="#compare">В кабинете</a></nav>
+</header>
+<main>
+<section class="hero">
+<div><div class="tag">Пинчик в городе</div>
+<h1>Свой в районе</h1>
+<p>Пинчик знает, где варят хороший кофе и кто лучше всех стрижёт. В каждое место он заходит как постоянный клиент.</p>
+<a class="next" href="#compare">Сравнить с «Атласом» ↓</a></div>
+<a href="walk.webp"><img src="walk.webp" alt="Пинчик с картой узнаёт любимую кофейню и машет рукой"></a>
+</section>
+<section class="story">
+<a href="barber.webp"><img src="barber.webp" alt="Усатый мастер подстригает лавровую ветку Пинчика"></a>
+<div><div class="tag">В парикмахерской</div><h2>«Как обычно?»</h2>
+<p>Мастер подравнивает Пинчику единственную веточку. Пинчик прикрыл глаза и болтает ногами. У каждого здесь свой характер.</p></div>
+</section>
+<section id="spots">
+  <div class="head">
+    <div><div class="tag">Рисунки без фона</div><h2>Когда нужен Пинчик</h2></div>
+    <div role="group" aria-label="Фон иллюстраций" data-key="tone"><button aria-pressed="true" value="day">Светлый</button><button aria-pressed="false" value="night">Тёмный</button></div>
+  </div>
+  <p>Пинчик встречает, проверяет карточку и радуется вместе с владельцем. Для ошибок и пустых разделов хватит одного предмета. Нажмите на рисунок, чтобы скачать его.</p>
+  <div id="grid" data-tone="day"></div>
+</section>
+<section id="compare">
+  <div class="head">
+    <div><div class="tag">Примерка</div><h2>На экранах Пинчика</h2></div>
+    <div role="group" aria-label="Стиль" data-key="style"><button aria-pressed="true" value="marker">Маркер</button><button aria-pressed="false" value="atlas">Атлас</button></div>
+  </div>
+  <div class="tabs" role="group" aria-label="Экран" data-key="screen"><button aria-pressed="true" value="signup">Регистрация</button><button aria-pressed="false" value="orgs">Организация</button></div>
+  <picture><source media="(max-width:640px)" srcset="signup-375-marker.jpg"><img id="shot" src="signup-1440-marker.jpg" alt="Регистрация, Маркер" loading="lazy"></picture>
+</section>
+</main>
+<footer><a href="https://www.krea.ai/moodboards?share=f6940f5f-bf6e-436c-9039-097fa8aacff1">Expressive Marker ↗</a><a href="#top">Наверх ↑</a></footer>
+<script>
+const data=[
+  ['map','Пинчик с картой','Добавьте организацию','Вставьте ссылку на карточку в Яндекс Картах.'],
+  ['search','Пинчик с лупой','Проверяем карточку','Смотрим, что можно улучшить.'],
+  ['done','Пинчик в прыжке','Карточка готова','Все изменения опубликованы.'],
+  ['review','Конверт со звездой','Отзывов пока нет','Первый отзыв появится здесь.'],
+  ['lost','Отключённый провод','Нет соединения','Проверьте интернет и попробуйте ещё раз.'],
+  ['shop','Витрина с меткой','Карточка найдена','Проверьте название и адрес.']
+]
+const grid=document.querySelector('#grid')
+for(const [file,alt,title,desc] of data) {
+  grid.insertAdjacentHTML('beforeend','<article><a download href="'+file+'.webp" aria-label="Скачать рисунок «'+alt+'»"><img width="154" height="154" src="'+file+'.webp" alt="'+alt+'"></a><h3>'+title+'</h3><p>'+desc+'</p></article>')
+}
+const state={style:'marker',screen:'signup',tone:'day'}
+for(const group of document.querySelectorAll('[data-key]')){
+  group.addEventListener('click',e=>{
+    if(!e.target.matches('button'))return
+    for(const button of group.children)button.setAttribute('aria-pressed',String(button===e.target))
+    state[group.dataset.key]=e.target.value
+    if(group.dataset.key==='tone'){ grid.dataset.tone=state.tone;return }
+    const shot=document.querySelector('#shot')
+    shot.previousElementSibling.srcset=state.screen+'-375-'+state.style+'.jpg'
+    shot.src=state.screen+'-1440-'+state.style+'.jpg'
+    shot.alt=[...document.querySelectorAll('#compare [aria-pressed=true]')].map(b=>b.textContent).reverse().join(', ')
+  })
+}
+</script>
+</body>
+</html>
