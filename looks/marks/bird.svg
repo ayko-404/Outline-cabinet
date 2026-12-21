@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 160 200">
+ <style>
+   #initial:target > :not(.glyph) { opacity: .09 }
+   #initial:not(:target) > .originalPin { display:none }
+ </style>
+ <defs>
+ <g id="pin"><path transform="translate(-87 -1)" fill="currentColor" fill-rule="evenodd" d="M96 31C92 27 85 18 87 11C89 3 98 -1 105 3C113 7 110 17 104 23C101 26 98 28 96 31ZM96 19C100 19 105 13 103 9C100 5 94 9 93 13C92 16 93 19 96 19Z"/></g>
+ <path id="loop" d="M11 79C5 51 18 12 44 12C63 12 66 30 63 55C60 85 37 88 37 67C37 51 56 34 77 30"/>
+ <path id="star" d="M0 -7 Q.4 -.45 5 0 Q.4 .45 0 7 Q-.4 .45 -5 0 Q-.4 -.45 0 -7"/>
+ <pattern id="dots" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle r=".46" cx=".8" cy=".8" fill="#141827"/></pattern>
+ </defs>
+ <rect width="160" height="200" fill="#faf6eb"/>
+ <g fill="#141827" color="#1e66d8" stroke-linecap="round" stroke-linejoin="round">
+<g id="initial" transform="translate(28 43) scale(.94) rotate(-13 50 50)">
+<path d="M9 78Q8 20 44 12C63 12 66 30 63 55C60 85 37 88 37 67C37 51 56 34 77 30Q96 29 99 45Q79 55 68 75Q55 95 26 86L-25 101L5 81L-20 72Z" fill="#faf6eb"/>
+<path d="M12 79L-23 72L2 84L-30 106L28 87Q64 100 76 66L99 45L99 40Q94 26 77 30" stroke="#1e66d8" stroke-width="6" fill="none"/>
+<use class="glyph" href="#loop" fill="none" stroke="#1e66d8" stroke-width="9.2"/>
+<path d="M98 39L117 45L97 48Z"/>
+<circle cx="85" cy="41" r="3.1"/>
+<path d="M59 13Q75 3 81 24" fill="none" stroke="#141827" stroke-width="4"/>
+<path d="M27 89 Q44 97 55 86L68 74" fill="none" stroke="#141827" stroke-width="2"/>
+<path d="M95 36Q99 32 102 30" stroke="#141827" fill="none" stroke-width="1.5"/>
+<use href="#pin" transform="translate(98 4) scale(.65)"/>
+<path d="M-5 48L-23 50M-11 56L-20 57M24 111L-17 121" stroke="#141827" stroke-width="1.7"/>
+<use href="#pin" class="glyph originalPin" x="80.6"/></g></g></svg>

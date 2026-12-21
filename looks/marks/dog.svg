@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 160 200">
+ <style>
+   #initial:target > :not(.glyph) { opacity: .09 }
+   #initial:not(:target) > .originalPin { display:none }
+ </style>
+ <defs>
+ <g id="pin"><path transform="translate(-87 -1)" fill="currentColor" fill-rule="evenodd" d="M96 31C92 27 85 18 87 11C89 3 98 -1 105 3C113 7 110 17 104 23C101 26 98 28 96 31ZM96 19C100 19 105 13 103 9C100 5 94 9 93 13C92 16 93 19 96 19Z"/></g>
+ <path id="loop" d="M11 79C5 51 18 12 44 12C63 12 66 30 63 55C60 85 37 88 37 67C37 51 56 34 77 30"/>
+ <path id="star" d="M0 -7 Q.4 -.45 5 0 Q.4 .45 0 7 Q-.4 .45 -5 0 Q-.4 -.45 0 -7"/>
+ <pattern id="dots" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle r=".46" cx=".8" cy=".8" fill="#141827"/></pattern>
+ </defs>
+ <rect width="160" height="200" fill="#faf6eb"/>
+ <g fill="#141827" color="#1e66d8" stroke-linecap="round" stroke-linejoin="round">
+<g id="initial" transform="translate(41 40) scale(.93)">
+<ellipse cx="40" cy="126" rx="59" ry="3" transform="rotate(-5 40 126)"/>
+<path d="M-6 119L98 117L70 128L-33 149Z" fill="url(#dots)"/>
+<path d="M11 70Q-5 88 8 105L-8 109M46 80L57 97Q61 102 71 97" fill="none" stroke="#141827" stroke-width="6.3"/>
+<path d="M11 66C-6 63 -7 42 -20 48S-22 75 11 67M12 72Q7 91 -14 89L-23 84 Q-27 82 -29 87M36 77Q35 99 56 110L62 113Q68 116 70 111M13 78Q25 89 40 81" fill="none" stroke="#1e66d8" stroke-width="7.5"/>
+<path d="M63 30Q80 19 88 43L105 44Q101 69 70 65L56 73" fill="#faf6eb" stroke="#1e66d8" stroke-width="7"/>
+<path d="M84 67Q84 82 92 78Q97 75 94 63" fill="#141827"/>
+<path d="M75 53Q77 62 91 61" stroke="#141827" stroke-width="2.3" fill="none"/>
+<ellipse cx="77" cy="41" rx="3.2" ry="5.2"/>
+<path d="M72 31Q76 28 79 30" stroke="#141827" stroke-width="2" fill="none"/>
+<use class="glyph" href="#loop" fill="none" stroke="#1e66d8" stroke-width="9.2"/>
+<use href="#pin" color="#141827" transform="translate(98 28) scale(.59)"/>
+<path d="M114 24l5 -5M117 33l6 -1M-9 22l-17 3M-14 31l-12 2" stroke="#141827" stroke-width="1.8"/>
+<use href="#star" x="106" y="10"/>
+<use href="#pin" class="glyph originalPin" x="80.6"/></g></g></svg>
