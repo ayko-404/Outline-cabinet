@@ -37,10 +37,14 @@ function changeView(after){
   $('#verdict').textContent = after?'Теперь гость знает, что в 11:30 ещё можно заказать сырники.':'Время завтрака не указано. Гостю придётся уточнить его у кофейни.'
 }
 comparison.forEach((b,i)=>b.onclick=()=>changeView(i===1))
+const picker = $('.walkbar select')
 for(const bar of all('.tabs')){
   const tabs = [...bar.children]
-  const panels = [...bar.nextElementSibling.querySelectorAll('article')]
+  const panels = [...bar.closest("section").querySelectorAll('article')]
   function activate(i){
+    picker.selectedIndex=i
+    const selected=tabs[i]
+    bar.scrollLeft = selected.offsetLeft - (bar.clientWidth-selected.offsetWidth)/2
     tabs.forEach((t,n)=>{
       t.setAttribute('aria-selected',i===n)
       t.tabIndex = i===n?0:-1
@@ -56,7 +60,7 @@ for(const bar of all('.tabs')){
     tab.setAttribute('aria-controls',panel.id)
     panel.setAttribute('role','tabpanel')
     panel.setAttribute('aria-labelledby',tab.id)
-    states.set('#'+key,{tab,block:bar.parentElement,activate:()=>activate(i)})
+    states.set('#'+key,{tab,block:bar.closest("section"),activate:()=>activate(i)})
     tab.onkeydown = e=>{
       const next = {ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key]
       if(next===undefined)return
@@ -64,8 +68,19 @@ for(const bar of all('.tabs')){
       tabs[(next+tabs.length)%tabs.length].click()
     }
   })
+  tabs.forEach(tab=>picker.add(new Option(tab.textContent.trim(),tab.hash)))
+  picker.onchange=()=>tabs[picker.selectedIndex].click()
   activate(0)
 }
+states.set('#guest',states.get('#draft'))
+all('.arrows button').forEach((arrow,index)=>{
+  arrow.onclick=()=>{
+    const tabs=all('.tabs a')
+    const current=tabs.findIndex(tab=>tab.getAttribute('aria-selected')==='true')
+    tabs[(current+tabs.length+(index ? 1 : -1))%tabs.length].click()
+    arrow.focus({preventScroll:true})
+  }
+})
 function setMenu(active){
   $('.menu').setAttribute('aria-expanded',active)
   $('.topbar').classList.toggle('open',active)
@@ -83,10 +98,10 @@ function navigate(hash,focus=false,fromTabs=false){
   const state = states.get(hash)
   if(state){
     state.activate()
-    if(hash==='#guest'||hash==='#demo')changeView(true)
-    if(focus) state.tab.focus({preventScroll:true})
-    if(!fromTabs || state.tab.getBoundingClientRect().top<0)state.block.scrollIntoView()
-  } else if(['#connect','#week','#faq','#top',''].includes(hash)){
+    if(hash==='#guest'||hash==='#demo'||hash==='#draft')changeView(true)
+    if(focus) (picker.offsetWidth ? picker : state.tab).focus({preventScroll:true})
+    if(!fromTabs || $('.walkbar').getBoundingClientRect().top<0)state.block.scrollIntoView()
+  } else if(['#cases','#price','#roles','#tools','#walkthrough','#faq','#top',''].includes(hash)){
     const section = $(hash||'#top')
     if(focus){
       section.tabIndex = -1
@@ -161,3 +176,39 @@ player.onended=()=>{
   play.hidden=false
   play.setAttribute('aria-label','Посмотреть обзор ещё раз')
 }
+
+const photo = $('.case-photo')
+for(const shot of all('.o-case__shot')){
+  shot.onclick = () => {
+    const source = shot.querySelector('img')
+    $('#case-label').textContent = shot.closest('article').querySelector('h3').textContent
+    const img = photo.querySelector('img')
+    img.alt = source.alt
+    img.src = source.src
+    photo.showModal()
+  }
+}
+photo.querySelector('button').onclick = () => photo.close()
+photo.onclick = e => {
+  const box=photo.getBoundingClientRect()
+  if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)photo.close()
+}
+
+const places = $('#places'), total = $('#total'), unit = Number(total.dataset.price)
+const count = () => places.valueAsNumber
+function calculate(){
+  const n = count()
+  const valid = places.validity.valid && Number.isSafeInteger(n*unit)
+  places.setAttribute('aria-invalid',!valid)
+  $('#less').disabled = !valid || n===1
+  total.classList.toggle('invalid',!valid)
+  total.value = valid ? (n*unit).toLocaleString('ru-RU',{useGrouping:'always'})+' ₽' : 'Введите целое число от 1'
+}
+places.oninput=calculate
+$('#less').onclick=()=>{places.stepDown();calculate()}
+$('#more').onclick=()=>{
+  if(places.getAttribute('aria-invalid')==='true')places.value=1
+  else places.stepUp()
+  calculate()
+}
+calculate()
