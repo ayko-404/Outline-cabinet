@@ -433,11 +433,29 @@ html:has(.case-photo[open]){overflow:hidden}
 
 /* Роли и примеры инструментов */
 :is(.roles,.tools) .o-grid-3{margin-top:var(--space-10)}
-.roles .o-card{padding:var(--space-3)}
-.roles article>div{background:var(--tint);display:flex;align-items:center;gap:1rem;padding:.65rem 1rem;border-radius:var(--radius-md)}
-.roles article:nth-child(2)>div{background:var(--orange-100)}
-.roles article:last-child>div{background:var(--green-100)}
-.roles img{width:26%;height:auto;aspect-ratio:1;object-fit:contain}
+.roles .o-card{padding:var(--space-3);container-type:inline-size}
+.role-head{display:flex;align-items:center;gap:1rem;padding:1rem;border-radius:var(--radius-md);background:var(--ocean);color:var(--paper)}
+.roles article:nth-child(2) .role-head{background:var(--orange-800)}
+.roles article:nth-child(3) .role-head{background:var(--green-700)}
+.role-head img{width:5.25rem;height:auto;flex:none;padding:.35rem .35rem 0;background:var(--paper);border-radius:1rem}
+.role-head h3{color:inherit;font-weight:650}
+.role-head span{display:block;font-size:var(--fs-lead);margin-block:.28rem .14rem;line-height:1.35}
+.role-head a{display:inline-flex;align-items:center;gap:.22rem;font-size:var(--fs-caption);min-height:1.5rem;color:inherit;text-decoration:underline;text-underline-offset:.18em;text-decoration-color:rgb(255 255 255 / .55)}
+.role-head a:hover{color:var(--paper);text-decoration-color:currentColor}
+.role-head a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.role-head svg{width:1em;height:1em}
+.pay-note{display:block;text-wrap:balance;text-align:center;margin:1.5rem auto 0;color:var(--text-muted);font-size:var(--fs-sm);max-width:48rem}
+@container(max-width:21rem){
+ .role-head{padding:.75rem;gap:.75rem}
+ .role-head img{width:4.65rem}
+ .role-head span{font-size:var(--fs-base)}
+}
+@container(max-width:18rem){
+ .role-head{padding:.6rem .5rem;gap:.5rem}
+ .role-head img{width:3.625rem;border-radius:.85rem;padding:.2rem .2rem 0}
+ .role-head span{font-size:.875rem;letter-spacing:-.012em}
+ .role-head h3.o-h5{font-size:1.15rem}
+}
 .roles p,.tool p{font-size:var(--fs-base);line-height:1.5;text-wrap:pretty}
 .roles p{margin:1rem .75rem .75rem}
 .tool.o-card{padding:0 0 1.5rem;overflow:hidden}
@@ -511,7 +529,6 @@ html:has(.case-photo[open]){overflow:hidden}
 .linked svg{margin-right:.45rem}
 @media(max-width:1180px){
  .walkbar .tabs a{padding:.7rem .58rem;font-size:.86rem}
- .roles article>div{padding:.6rem;gap:.6rem}
  .roles h3,.tool h3{font-size:var(--fs-h6)}
  .roles p,.tool p{font-size:var(--fs-sm)}
  .tool h3,.tool p{margin-inline:1.1rem}
@@ -522,12 +539,9 @@ html:has(.case-photo[open]){overflow:hidden}
  .walkbar .tabs a svg{display:none}
  .roles .o-card{padding:.55rem}
  .roles p{margin:.8rem .35rem .35rem}
- .roles article>div{padding:.45rem;gap:.45rem}
 }
 @media(max-width:850px){
  .roles .o-grid-3{grid-template-columns:1fr;max-width:31rem;margin-inline:auto}
- .roles img{width:4rem}
- .roles article>div{gap:1rem;padding-inline:.85rem}
  .roles p{margin:.85rem}
  .tools .o-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
  .art{font-size:clamp(.85rem,1.9vw,1rem)}
