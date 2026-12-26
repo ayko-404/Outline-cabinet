@@ -49,11 +49,11 @@ a:not(.o-btn):hover{color:var(--ocean)}
 .guest img{width:100%;height:9.5rem;border-radius:1rem;display:block;object-fit:cover;object-position:center 55%}
 .guest .food{padding-bottom:0;border:0;min-height:5rem;align-content:start}
 #breakfast{color:var(--ocean);font-weight:590}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
-td,th{text-align:right;padding:.68rem 0;border-bottom:1px solid var(--line);font-weight:520}
-th:first-child{text-align:left}
-thead th,.report p{color:var(--text-muted);font-size:.86rem;font-weight:440}
-td:last-child{font-weight:700}
+.report table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+.report :is(td,th){text-align:right;padding:.68rem 0;border-bottom:1px solid var(--line);font-weight:520}
+.report th:first-child{text-align:left}
+.report thead th,.report p{color:var(--text-muted);font-size:.86rem;font-weight:440}
+.report td:last-child{font-weight:700}
 .report p{margin-top:1.1rem}
 .copy p.fine{font-size:.94rem;margin-bottom:0}
 .author{gap:.8rem}
@@ -149,8 +149,8 @@ footer svg{width:1.15rem}
  .days b{font-size:.95rem}
  .event img{width:2.5rem;height:2.5rem}
  .report table,.report p{font-size:.8rem}
- thead th{font-size:.7rem}
- td,th{padding:.52rem .1rem}
+ .report thead th{font-size:.7rem}
+ .report :is(td,th){padding:.52rem .1rem}
  .formbuttons{gap:.78rem;justify-content:center}
  .formbuttons .o-btn{width:100%}
  .questions summary{font-size:1rem;padding:1rem}
@@ -729,74 +729,67 @@ html:has(.case-photo[open]){overflow:hidden}
   .role-head img { transition:transform .4s var(--ease-out) }
 }
 
-/* Витрина кейсов Outline */
-.showcase { display:grid; grid-template-columns:14rem 1fr; gap:1.5rem; margin-top:2.5rem; align-items:start }
-.clients { display:grid; gap:.5rem; padding:.75rem 0 }
-.clients button {
-  display:flex; text-align:left; align-items:center; gap:.75rem; border-radius:1.1rem;
-  padding:.55rem .65rem; transition: background .2s, box-shadow .25s;
-}
-.clients button:hover { background:white }
-.clients button[aria-selected=true] { background:white; box-shadow:0 0 0 1.5px #2878ee, 0 .75rem 1.5rem -1rem #0f151d4d }
-.clients img { object-fit:cover; width:2.85rem; height:2.85rem; border-radius:.8rem }
-.clients b, .clients small { display:block }
-.clients b { font-size:.965rem; font-weight:600 }
-.clients small { color:#606977; font-size:.81rem }
-.case-frame { border-radius:2.6rem; background:white; padding:.65rem; box-shadow:var(--lift) }
-.story {
-  display:grid; align-items:center; grid-template-columns:minmax(0,1fr) 13.75rem; gap:2.5rem;
-  padding:1.85rem 2rem; background:#f9fafb; border:1px solid #e6e9ed; border-radius:2rem;
-  box-shadow:inset 0 2px 6px #19284406;
-}
-.case-meta { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.35rem }
-.case-meta span { font-size:.815rem; display:inline-flex; align-items:center; gap:.45rem; border-radius:4rem; background:white; padding:.28rem .72rem; border:1px solid #e8ebee }
-.case-meta span:first-child { color:#175ac0; background:#e9f2ff; border-color:#dbe8ff; font-weight:500 }
-.story h3 { font-size:1.35rem; margin:0; letter-spacing:-.025em; font-weight:540 }
-.story strong { display:block; font:580 clamp(2.5rem,4vw,3.4rem)/1.07 var(--font-head); color:#2878ee; margin:.5rem 0 .35rem; letter-spacing:-.045em }
-.story .metric { font-size:1.13rem; font-weight:500; line-height:1.25; max-width:20rem; text-wrap:balance }
-.pin-note { display:flex; align-items:flex-start; margin:1.6rem 0 1rem; gap:.65rem; background:white; border-radius:1.15rem; padding:1rem; box-shadow:var(--lift) }
-.pin-note img { object-fit:contain }
-.pin-note b { font-size:.95rem; font-weight:600 }
-.pin-note p,.work { font-size:.915rem; line-height:1.45; color:#485361; text-wrap:pretty }
-.pin-note p { margin-top:.22rem }
-.story .o-btn { margin-top:1.6rem; height:2.65rem; font-weight:500 }
-.phone { width:100%; cursor:zoom-in; text-align:center; container-type:inline-size }
-.device {
-  display:block; padding:1.5cqw; border-radius:17cqw;
-  background:linear-gradient(135deg,#f3f1ec,#c3bfb7 13%,#e9e6e0 29%,#b4b0a8 50%,#dedbd4 70%,#aca89f 87%,#e4e1db);
-  box-shadow:inset 0 0 0 .3cqw #fff9,inset 0 0 .8cqw .15cqw #46403848,0 0 0 .25cqw #78716759,
-    0 1.5cqw 2.5cqw -1cqw #0f151d38,0 9cqw 16cqw -6cqw #0f151d56;
-  transition:transform .45s var(--ease-out);
-}
-.device img { width:100%; display:block; border:2.3cqw solid #080808; border-radius:15.5cqw; aspect-ratio:1/2.09; object-fit:cover; background:white }
-.phone span:last-child { display:inline-flex; gap:.45rem; margin-top:1.4rem; align-items:center; font-size:.81rem; color:#555e69 }
-.phone span:last-child svg { width:.95rem }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .phone:hover .device { transform:translateY(-.35rem) rotate(1deg) }
+/* Кейсы. Базовые правила Outline подключены из cases.css. */
+section.block[tabindex="-1"]:focus { outline:none }
+.projects { width:min(92%, 86rem); max-width:none; --case-offset:5.7rem }
+.cases-head { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; align-items:center; margin-bottom:2.5rem }
+.cases-head h2 { font:600 3.25rem/1.02 var(--font-head); letter-spacing:-.045em }
+.cases-head p { font:400 1.0625rem/1.5 var(--font-body); color:var(--text-muted); max-width:30rem; text-wrap:balance }
+.csv { --mut:var(--text-muted); --f-head:var(--font-head); --f-body:var(--font-body); --line:rgb(15 21 29 / .08); line-height:normal; font-size:1rem }
+.csv__list { top:var(--case-offset) }
+.csv__card { scroll-margin-top:var(--case-offset); min-width:0 }
+.csv__it > span, .csv__row > span { min-width:0 }
+.csv__row.was > span:last-child { grid-column:3/-1 }
+/* Скриншот содержит собственную системную полосу. Оставляем только полосу корпуса. */
+.csv__dev .mph__view { bottom:5.5cqw }
+.csv__dev .mph__view img { max-width:none }
+.csv__dev .mph__view img.no-bar { top:0 }
+.csv__dev .mph__view img:not(:last-child) { z-index:1 }
+.csv__more { flex:none }
+.csv a.csv__more:hover { color:white }
+.csv__ft p { color:var(--mut); font-size:.875rem; line-height:1.4; max-width:22rem; text-wrap:pretty }
+.csv__tbl td:first-child { padding-right:.5rem }
+.csv__tbl td { font-weight:400 }
+@media (max-width:1280px) {
+  .csv--a { grid-template-columns:minmax(0,1fr) }
+  .csv__list {
+    margin:0; overscroll-behavior-x:contain;
+    background:var(--surface-page); box-shadow:0 -.5rem .3rem .1rem var(--surface-page),0 .25rem .4rem -.15rem #151f3210;
+  }
+  .csv__it small span { display:none }
+  .csv__it:focus-visible { outline-offset:-4px }
+  .csv__card { scroll-margin-top:calc(var(--case-offset) + 5.25rem) }
 }
 @media (max-width:1100px) {
-  .showcase { grid-template-columns:12rem 1fr; gap:1.1rem }
-  .story { padding:1.4rem; gap:1.5rem; grid-template-columns:1fr 12rem }
+  body:has(.version-review) .projects { --case-offset:calc(46px + 5.7rem) }
 }
-@media (max-width:960px) {
-  .showcase { display:block; margin-top:1.6rem }
-  .clients { grid-template-columns:repeat(3,1fr); margin:0 0 .75rem; gap:.7rem }
-  .clients button { justify-content:center }
+@media (max-width:1000px) {
+  .csv__in { grid-template-columns:minmax(0,1fr) }
+  .csv__ph { width:13rem }
 }
-@media (max-width:720px) {
-  .showcase { max-width:30rem; margin-inline:auto }
-  .story { grid-template-columns:1fr; padding:1.2rem; border-radius:1.5rem; gap:1.8rem }
-  .phone { justify-self:center; max-width:12rem }
-  .case-frame { padding:.42rem; border-radius:1.85rem }
-  .clients small { display:none }
-  .clients button { padding:.55rem .18rem; flex-direction:column; gap:.32rem }
-  .clients b { font-size:.84rem }
-  .clients img { width:2.5rem; height:2.5rem }
-  .pin-note { margin:1rem 0; padding:.8rem; gap:.5rem }
-  .pin-note img { width:2rem; height:auto }
-  .case-meta { margin-bottom:.8rem }
-  .case-meta span { font-size:.75rem; padding:.22rem .55rem }
-  .story .o-btn { margin-top:1rem }
+@media (max-width:700px) {
+  .projects { width:calc(100% - 2rem); --case-offset:5rem }
+  .cases-head { grid-template-columns:1fr; gap:.875rem; margin-bottom:2rem }
+  .cases-head h2 { font-size:2.25rem }
+  .cases-head p { text-wrap:pretty; max-width:26rem }
+  .csv__ft { flex-direction:column-reverse; gap:1rem; align-items:flex-start }
+  .csv__ft p { max-width:none }
+  .csv__it { width:min(14rem,72vw) }
+  .csv__tags span { height:auto; min-height:1.875rem }
+  .csv__row :is(b,em) { white-space:normal; overflow:visible }
+  .csv__tbl { font-size:.875rem }
+  .csv__tbl th.b,.csv__tbl td.b { width:1%; padding-inline:.25rem .7rem }
+  .csv__tbl td.b,.csv__tbl td.n { font-size:1rem }
+  .csv__tbl th:first-child { padding-right:.5rem }
+}
+@media (max-width:389px) {
+  .csv__in { padding:1.25rem .85rem }
+  .csv__row { gap:.55rem; padding-right:.45rem }
+  .csv__row .p small { font-size:.6rem }
+  .csv__tbl th.b,.csv__tbl td.b { padding-inline:.15rem .35rem }
+  .csv__tbl td.b,.csv__tbl td.n { font-size:.925rem }
+  .csv__tbl td:first-child { padding-right:.15rem }
+  .csv__tbl td:first-child,.csv__it small { font-size:.8rem }
 }
 @media (min-width:851px) {
   .stage .copy h3 { font-size:clamp(1.9rem,2.7vw,2.25rem); font-weight:520 }
@@ -809,26 +802,24 @@ html:has(.case-photo[open]){overflow:hidden}
 @media (prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth }
   .bubbles .o-flo,.hero .o-lead,.hero .o-hero__cta,.hero .o-hand,.landscape,.topbar.open nav,
-  .story-copy,.o-faq__it[open] p { animation:rise .6s var(--ease-out) backwards }
+  .o-faq__it[open] p { animation:rise .6s var(--ease-out) backwards }
   .bubbles .o-flo { animation-delay:.2s }
   .bubbles .f3,.bubbles .f4 { animation-delay:.32s }
   .hero .o-lead { animation-delay:.26s }
   .hero .o-hero__cta,.hero .o-hand { animation-delay:.37s }
   .landscape { animation-delay:.23s; animation-duration:.85s }
   .hero .o-ink path { animation:underline .82s .6s var(--ease-out) backwards }
-  .story .phone { animation:turn .56s var(--ease-out) backwards }
   .o-faq__it[open] p { animation-duration:.25s }
   .arrived .t-bars i { transform-origin:bottom; animation:grow .65s .22s var(--ease-out) backwards }
   .arrived .t-bars i:nth-child(even) { animation-delay:.32s }
   .arrived .t-reply+.t-reply, .arrived .t-post { animation:rise .45s .34s var(--ease-out) backwards }
   .arrived .t-pin { animation:drop-pin .6s .35s var(--ease-out) backwards }
-  .topbar.open nav,.story-copy { animation-duration:.32s }
+  .topbar.open nav { animation-duration:.32s }
 }
 @keyframes rise { from { opacity:0; translate:0 14px } }
 @keyframes underline { from { stroke-dashoffset:1 } }
 @keyframes grow { from { transform:scaleY(.08) } }
 @keyframes drop-pin { from { opacity:0; transform:translateY(-20px) } 60% { transform:translateY(3px) } }
-@keyframes turn { from { opacity:.15; transform:perspective(840px) rotateY(-16deg) translateX(.6rem) } }
 
 .logo { display:inline-flex; align-items:center; gap:.42rem }
 .beta {

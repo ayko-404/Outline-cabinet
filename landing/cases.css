@@ -1,0 +1,126 @@
+.mph { position: relative; width: 100%; padding: .4375rem; border-radius: 3.25rem; background: #0b0b0c;
+  box-shadow: 0 0 0 1.5px #3b3d42, 0 0 0 3px #1c1d20, 0 0 0 3.5px rgb(255 255 255 / .1), 0 2.5rem 4.5rem -2rem rgb(15 21 29 / .5), 0 1rem 2rem -1.25rem rgb(15 21 29 / .35); }
+.mph::before { content: ""; position: absolute; left: -.3125rem; top: 22%; width: .1875rem; height: 3.5rem; border-radius: 2px 0 0 2px; background: linear-gradient(90deg, #2a2b2e, #4a4c51); box-shadow: 0 4.5rem 0 #3a3c40; }
+.mph::after { content: ""; position: absolute; right: -.3125rem; top: 28%; width: .1875rem; height: 5rem; border-radius: 0 2px 2px 0; background: linear-gradient(90deg, #4a4c51, #2a2b2e); }
+.mph__home { position: absolute; z-index: 3; left: 50%; bottom: .5rem; width: 7.5rem; height: .3125rem; margin-left: -3.75rem; border-radius: 99px; background: rgb(11 11 12 / .85); }
+.mph__scr { position: relative; overflow: hidden; border-radius: 2.75rem; aspect-ratio: 9 / 19; background: #fff; background: #fff; }
+.mph__view { position: absolute; left: 0; right: 0; top: 2.375rem; bottom: 0; overflow: hidden; }
+
+/* Кейсы (02.11.2026, выбран вариант А): на экране один кейс, слева список клиентов — как на старом outlineagency.ru;
+   карточка — ТОП, «сейчас / до», результаты, «Читать кейс»; справа iPhone в титане, как в «Услугах», с карточкой клиента в Яндекс Картах. */
+.csv-sec { padding: 6rem 0 4rem; }
+.csv { --blue: #2878ee; --sp: linear(0, 0.04, 0.125, 0.239, 0.358, 0.473, 0.571, 0.663, 0.739, 0.802, 0.851, 0.891, 0.922, 0.946, 0.963, 0.976, 0.985, 0.991, 0.996, 0.999, 1, 1.001, 1.002, 1.002, 1); }
+.csv [role="tab"]:focus-visible, .csv__ph:focus-visible, .csv__more:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* карточка в стиле сайта: белый кант, внутренняя панель */
+.csv__card { position: relative; padding: .75rem; border-radius: 48px; background: #fff; box-shadow: 0 10px 15px -3px rgb(0 0 0 / .08), 0 4px 6px -4px rgb(0 0 0 / .08); }
+.csv__in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2.5rem; padding: 1.75rem 2rem; border-radius: 38px; border: 1px solid var(--line); background: rgb(37 37 37 / .025); box-shadow: inset 0 2px 4px rgb(0 0 0 / .04); overflow: hidden; }
+
+/* содержимое кейса */
+.csv__body { display: flex; flex-direction: column; min-width: 0; }
+.csv__body.is-out { opacity: 0; transition: opacity 120ms ease; }
+.csv__body.is-in { animation: csv-in 380ms var(--ease-out) both; }
+@keyframes csv-in { from { opacity: 0; transform: translateY(.5rem); } }
+@keyframes csv-fade { from { opacity: 0; } }
+.csv__tags { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; }
+.csv__tags span { display: inline-flex; align-items: center; height: 1.875rem; padding: 0 .75rem; border-radius: 99px; background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: .8125rem; color: var(--ink); }
+/* ниша — главный тег (02.11, Никита: «категория заметней»): синяя подложка и иконка ниши, при смене кейса иконка прорисовывается */
+.csv__tags span.n { gap: var(--space-2); padding: 0 .875rem 0 .625rem; background: var(--blue-100); box-shadow: inset 0 0 0 1px rgb(40 120 238 / .16); font-weight: 500; color: var(--blue-700); }
+.csv__tags span.n svg { flex: none; width: 1.125rem; height: 1.125rem; color: var(--blue-600); }
+.csv__body.is-in .csv__tags span.n svg :is(path, circle, rect) { stroke-dasharray: 1; animation: csv-ico 700ms var(--ease-out) 120ms both; }
+@keyframes csv-ico { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .csv__body.is-in .csv__tags span.n svg * { animation: none; } }
+.csv__tags span.q { padding: 0 .375rem; background: none; box-shadow: none; color: var(--mut); }
+.csv__top { margin: 1.5rem 0 0; font-family: var(--f-head); font-weight: 700; font-size: var(--fs-num); line-height: .86; letter-spacing: -.06em; color: var(--ink); }
+.csv__top span { color: var(--blue); }
+.csv__cap { margin: .625rem 0 0; max-width: 28rem; font-size: 1.125rem; font-weight: 500; line-height: 1.3; letter-spacing: -.015em; color: var(--ink); text-wrap: balance; }
+.csv__rows { display: grid; gap: .375rem; margin-top: 1.25rem; }
+.csv__row { display: grid; grid-template-columns: 2.5rem 2.5rem minmax(0, 1fr) auto; gap: .75rem; align-items: center; padding: .5rem .875rem .5rem .375rem; border-radius: var(--radius-md); background: #fff; box-shadow: 0 1rem 1.75rem -1.25rem rgb(15 21 29 / .35); }
+.csv__row .p { text-align: center; font-family: var(--f-head); font-size: 1.625rem; line-height: 1; color: var(--blue); }
+.csv__row .p small { display: block; margin-top: .25rem; font: 500 var(--fs-label)/1 var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--mut); }
+.csv__row img { width: 2.5rem; height: 2.5rem; border-radius: .75rem; object-fit: cover; }
+.csv__row b, .csv__row em { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.csv__row b { font-weight: 600; font-size: .9375rem; } .csv__row em { font-style: normal; font-size: var(--fs-caption); color: var(--mut); }
+.csv__row .rt { text-align: right; font-weight: 600; font-size: .9375rem; white-space: nowrap; } .csv__row .rt small { display: block; font-weight: 400; font-size: .6875rem; color: var(--mut); }
+.csv__row.was { background: rgb(255 255 255 / .55); box-shadow: none; } .csv__row.was .p, .csv__row.was b { color: var(--text-muted); } .csv__row.was img { filter: grayscale(1); opacity: .5; }
+.csv__tbl { width: 100%; margin-top: 1.25rem; border-collapse: collapse; font-size: .9375rem; }
+.csv__tbl th { padding: 0 0 .5rem; text-align: right; font: 600 var(--fs-label)/1 var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--mut); border-bottom: 1px solid rgb(15 21 29 / .1); }
+.csv__tbl th:first-child { text-align: left; } .csv__tbl th.a { color: var(--blue-600); }
+.csv__tbl td { padding: .625rem 0; border-bottom: 1px solid rgb(15 21 29 / .07); text-align: right; color: var(--ink); }
+.csv__tbl td:first-child { text-align: left; color: var(--text-default); }
+/* «Было» — до начала работы: серым, уже «Сейчас»; где цифры нет — прочерк (ждём от Ивана) */
+.csv__tbl th.b, .csv__tbl td.b { width: 7.5rem; padding-right: 1.5rem; } .csv__tbl td.b { font-family: var(--f-head); font-size: 1.125rem; color: var(--text-muted); white-space: nowrap; } .csv__tbl td.n { font-family: var(--f-head); font-weight: 600; font-size: 1.125rem; white-space: nowrap; }
+.csv__ft { display: flex; align-items: center; gap: 1rem; margin-top: auto; padding-top: 1.25rem; }
+.csv__more { display: inline-flex; align-items: center; gap: .5rem; height: 2.75rem; padding: 0 1.25rem; border-radius: 99px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 500; font-size: .9375rem;
+  transition: background-color 200ms ease, scale 225ms var(--sp); }
+.csv__more:hover { background: #262c35; } .csv__more:active { scale: .94; }
+.csv__more svg { width: 1rem; height: 1rem; }
+
+/* телефон: iPhone 15 Pro в натуральном титане — та же отрисовка, что в «Услугах» (w-ill.html), размеры в долях ширины телефона (cqw); по клику — крупно */
+.csv__ph { position: relative; display: flex; flex-direction: column; align-items: center; gap: .875rem; width: 16.5rem; margin: 0; padding: 0; border: 0; background: none; font: inherit; cursor: zoom-in; }
+.csv__dev { display: block; width: 100%; container-type: inline-size; transition: transform 350ms var(--ease-out); }
+.csv__dev .mph { display: block; box-sizing: border-box; padding: 1.5cqw; border-radius: 17cqw;
+  background: linear-gradient(135deg, #f3f1ec 0%, #c3bfb7 13%, #e9e6e0 29%, #b4b0a8 50%, #dedbd4 70%, #aca89f 87%, #e4e1db 100%);
+  box-shadow: inset 0 0 0 .3cqw rgb(255 255 255 / .6), inset 0 0 .8cqw .15cqw rgb(70 64 56 / .28), 0 0 0 .25cqw rgb(120 113 103 / .35),
+    0 1.5cqw 2.5cqw -1cqw rgb(15 21 29 / .22), 0 9cqw 16cqw -6cqw rgb(15 21 29 / .4); }
+.csv__dev .mph::before { left: -.75cqw; top: 17.5%; width: .9cqw; height: 22%; border-radius: .6cqw 0 0 .6cqw; box-shadow: none;
+  background: linear-gradient(to bottom, #aca89f 0 14%, transparent 14% 27%, #aca89f 27% 60%, transparent 60% 67%, #aca89f 67% 100%); }
+.csv__dev .mph::after { right: -.75cqw; top: 27%; width: .9cqw; height: 11.5%; border-radius: 0 .6cqw .6cqw 0; background: linear-gradient(90deg, #b9b5ad, #9d998f); }
+.csv__dev .mph__scr { display: block; box-sizing: content-box; aspect-ratio: 393 / 852; border: 2.3cqw solid #060606; border-radius: 15.5cqw; background: #fff; box-shadow: 0 0 0 .2cqw rgb(45 42 38 / .55); }
+.csv__dev .mph__scr::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: linear-gradient(118deg, rgb(255 255 255 / .16) 0%, rgb(255 255 255 / .04) 26%, transparent 40%); }
+.csv__dev .mph__sb { display: grid; grid-template-columns: 1fr 29.5cqw 1fr; grid-template-rows: 8.65cqw; align-items: center; box-sizing: border-box; height: 12.6cqw; padding: 2.6cqw 0 0;
+  background: #fff; font: 600 3.95cqw/1 -apple-system, "SF Pro Text", "Inter", var(--f-body), sans-serif; letter-spacing: -.01em; color: #000; }
+.csv__dev .mph__sb > span:first-child { justify-self: center; padding-left: 1cqw; }
+.csv__dev .mph__sb > i { position: static; grid-column: 2; width: 100%; height: 100%; margin: 0; border-radius: 99px; background: #000; }
+.csv__dev .mph__sb > span:last-child { justify-self: center; display: flex; padding-right: 1cqw; }
+.csv__dev .mph__sb svg { height: 2.85cqw; width: auto; }
+.csv__dev .mph__view { display: block; top: 0; background: #fff; }
+.csv__dev .mph__home { display: block; left: 50%; width: 34cqw; height: 1.25cqw; margin-left: -17cqw; bottom: 1.9cqw; background: rgb(0 0 0 / .82); }
+/* экран целиком, как в «Услугах» (02.11, Никита): без белых подложек у статус-бара и индикатора «домой».
+   Скриншот 440 px шириной, у него свой статус-бар (до 38 px) и своя полоска «домой» (центр — 12 px от низа):
+   масштаб подобран так, что свой статус-бар уходит за верх экрана, а своя полоска ложится ровно под нарисованную.
+   Экран 92,4cqw × 200,3cqw, центр нарисованной полоски — 197,8cqw: 197,8 / (927 − 38) = 0,2225cqw на пиксель → ширина 97,9cqw, по бокам срезано по 2,75cqw */
+.csv__dev .mph__view img { position: absolute; left: -2.75cqw; top: -8.45cqw; width: 97.9cqw; height: auto; }
+/* статус-бар поверх фото карточки: прозрачный, белые время и значки, под ними мягкое затемнение (как у iOS поверх фото) */
+.csv__dev .mph__sb { position: absolute; z-index: 4; left: 0; right: 0; top: 0; width: 100%; background: transparent; color: #fff; }
+.csv__dev .mph__sb svg { fill: #fff; } .csv__dev .mph__sb svg [stroke] { stroke: #fff; }
+.csv__dev .mph__sb::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 150%; pointer-events: none; border-radius: 13.2cqw 13.2cqw 0 0;
+  background: linear-gradient(to bottom, rgb(0 0 0 / .32) 0%, rgb(0 0 0 / .12) 55%, rgb(0 0 0 / 0) 100%); }
+.csv__dev .mph__view img.is-new { animation: csv-fade 400ms ease both; }
+.csv__ph .cap { font-size: .8125rem; color: var(--mut); white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .csv__ph:hover .csv__dev { transform: translateY(-.375rem); } .csv__more:hover svg { animation: arr-swap 450ms var(--ease-out); } }
+
+/* список клиентов слева */
+.csv--a { display: grid; grid-template-columns: 17.5rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.csv__list { position: relative; display: flex; flex-direction: column; gap: .375rem; padding-top: .75rem; }
+.csv__it { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: .75rem; align-items: center; padding: .5rem .75rem .5rem .5rem; border: 0; border-radius: var(--radius-lg); background: transparent; text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+  transition: background-color 200ms ease, box-shadow 200ms ease; }
+.csv__it img { width: 2.75rem; height: 2.75rem; border-radius: .75rem; object-fit: cover; }
+.csv__it b, .csv__it small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.csv__it b { font-weight: 600; font-size: .9375rem; line-height: 1.2; } .csv__it small { margin-top: .125rem; font-size: var(--fs-caption); color: var(--mut); }
+.csv__it:hover { background: rgb(255 255 255 / .75); }
+.csv__it[aria-selected="true"] { background: #fff; box-shadow: 0 0 0 1.5px var(--blue), 0 .75rem 1.5rem -1rem rgb(15 21 29 / .3); }
+
+@media (prefers-reduced-motion: reduce) { .csv__body.is-in { animation-name: csv-fade; } .csv__dev { transition: none; } }
+/* до 1280 список уходит лентой над карточкой — иначе средняя колонка зажата */
+@media (max-width: 1280px) {
+  .csv--a { grid-template-columns: 1fr; }
+  .csv__list { flex-direction: row; overflow-x: auto; scrollbar-width: none; padding: .25rem; margin: -.25rem; }
+  .csv__list::-webkit-scrollbar { display: none; }
+  .csv__it { flex: none; width: 14rem; }
+}
+@media (max-width: 1000px) {
+  .csv__in { grid-template-columns: 1fr; row-gap: 1.5rem; padding: 1.5rem 1.25rem; }
+  .csv__ph { justify-self: center; width: 13rem; }
+}
+@media (max-width: 700px) {
+  .csv-sec { padding: 4rem 0 3rem; }
+  .csv__card { padding: .5rem; border-radius: 32px; } .csv__in { border-radius: 26px; }
+  .csv__top { font-size: 3.5rem; }
+  .csv__row { grid-template-columns: 2.25rem 2.25rem minmax(0, 1fr); } .csv__row .rt { display: none; }
+  .csv__tbl th.b, .csv__tbl td.b { width: 4.5rem; padding-right: .75rem; }
+}
+/* 17.11 (Никита: «переключатели кейсов — магнитом к шапке, чтобы не листать вверх»): список прилипает под шапкой (64 px + 24 px); лентой — каждая плашка белая, без общей подложки */
+.csv__list { position: sticky; top: calc(64px + 1.5rem); z-index: 5; }
+@media (max-width: 1280px) { .csv__list { top: calc(64px + .75rem); padding: .375rem .25rem .5rem; }
+  .csv__it { background: rgb(255 255 255 / .94); box-shadow: 0 0 0 1px rgb(15 21 29 / .06), 0 .5rem 1rem -.75rem rgb(15 21 29 / .35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); } }

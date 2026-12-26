@@ -221,8 +221,8 @@ player.onended=()=>{
 const photo = $('.case-photo')
 for(const shot of all('.phone')){
   shot.onclick = () => {
-    const source = shot.querySelector('img')
-    $('#case-label').textContent = shot.closest('article').querySelector('h3').textContent
+    const source = shot.querySelector('img:last-child')
+    $('#case-label').textContent = shot.dataset.title
     const img = photo.querySelector('img')
     img.alt = source.alt
     img.src = source.src
@@ -260,11 +260,45 @@ const clientTabs = all('.clients button')
 const clientPanels = all('.story')
 clientTabs.forEach((tab, index) => {
   tab.onclick = () => {
+    const outgoing = $('.story:not([hidden])')
+    const panel = clientPanels[index]
+    const list = tab.parentElement
+    if (list.scrollWidth > list.clientWidth) {
+      list.scrollTo({left:tab.offsetLeft - (list.clientWidth - tab.offsetWidth)/2, behavior:reduced.matches ? 'instant' : 'smooth'})
+    }
+    const card = panel.parentElement
+    if (card.getBoundingClientRect().top < parseFloat(getComputedStyle(card).scrollMarginTop) - 2) {
+      scrollSection(card, true)
+    }
+    if (outgoing === panel) return
+    const previous = outgoing.querySelector('.mph__view img:last-child')
     clientTabs.forEach((item, i) => {
       item.setAttribute('aria-selected', i === index)
       item.tabIndex = i === index ? 0 : -1
       clientPanels[i].hidden = i !== index
+      clientPanels[i].querySelector('.csv__body').classList.remove('is-in')
+      clientPanels[i].querySelectorAll('.mph__view img:not(:last-child)').forEach(img => img.remove())
     })
+    if (!reduced.matches) {
+      const body = panel.querySelector('.csv__body')
+      body.classList.add('is-in')
+      const screen = panel.querySelector('.mph__view')
+      const current = screen.lastElementChild
+      current.loading = 'eager'
+      if (previous.complete && previous.naturalWidth) {
+        const overlay = previous.cloneNode()
+        overlay.alt = ''
+        overlay.loading = 'eager'
+        screen.prepend(overlay)
+        const fade = () => {
+          if (!overlay.isConnected) return
+          if (reduced.matches) return overlay.remove()
+          const animation = overlay.animate([{opacity:1},{opacity:0}], {duration:400, easing:'ease', fill:'both'})
+          animation.onfinish = () => overlay.remove()
+        }
+        current.decode().then(fade, () => overlay.remove())
+      }
+    }
   }
   tab.onkeydown = event => {
     const last = clientTabs.length - 1
@@ -275,11 +309,11 @@ clientTabs.forEach((tab, index) => {
     if (next === undefined) return
     event.preventDefault()
     const target = clientTabs.at(next > last ? 0 : next)
-    target.focus()
+    target.focus({preventScroll:true})
     target.click()
   }
 })
-const wide = matchMedia('(min-width: 961px)')
+const wide = matchMedia('(min-width: 1281px)')
 function orientList() {
   $('.clients').setAttribute('aria-orientation', wide.matches ? 'vertical' : 'horizontal')
 }
@@ -349,6 +383,7 @@ function headline(heading) {
     }
   }
 }
+const entrySection = location.hash === '#cases' ? $('#cases') : null
 const reveal = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue
@@ -361,7 +396,7 @@ const reveal = new IntersectionObserver(entries => {
   }
 }, {threshold:0.03})
 const groups = [
-  ['main h2', 0], ['.subtitle, .plan-intro > p, .end p', 210],
+  ['main h2', 0], ['.cases-head p, .subtitle, .plan-intro > p, .end p', 210],
   ['.tool, .roles article', 100, 90], ['.clients, .cost', 90], ['.case-frame', 180],
   ['.o-price, .walkbar', 120], ['.stage', 200], ['.o-faq__it', 60, 55],
   ['.end .o-btn, .end img', 180]
@@ -369,6 +404,7 @@ const groups = [
 for (const [selector, delay, step = 0] of groups) {
   for (const node of all(selector)) {
     const order = [...node.parentElement.children].indexOf(node)
+    if (entrySection?.contains(node)) continue
     node.dataset.delay = delay + step * (order % 3)
     reveal.observe(node)
   }

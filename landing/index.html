@@ -10,11 +10,12 @@
 <link rel="stylesheet" href="type.css">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
-<link rel="stylesheet" href="landing.css?v=6a">
+<link rel="stylesheet" href="cases.css?v=7a">
+<link rel="stylesheet" href="landing.css?v=7a">
 <script type="application/json" id="offers">[{"title":"Сервис для управления карточкой в Яндекс Картах","sub":"Пинчик проверит карточку и подготовит описания услуг, новости и ответы на отзывы. Вы решаете, что публиковать.","cta":"Попробовать на примере","dest":"#demo"},{"title":"Ведите карточку бизнеса в Яндекс Картах","sub":"Загрузите прайс, и Пинчик подготовит описания услуг. Посмотрите, что увидят клиенты в карточке.","cta":"Сравнить до и после","dest":"#guest"},{"title":"Ведение и аналитика карточки в Яндекс Картах","sub":"Пинчик покажет, что изменилось за неделю. Сравните позиции в поиске, маршруты и переходы на сайт.","cta":"Открыть пример отчёта","dest":"#week"}]</script>
 <script defer src="lenis.min.js"></script>
-<script defer src="landing.js?v=6a"></script>
-<script defer src="review.js?v=6a"></script>
+<script defer src="landing.js?v=7a"></script>
+<script defer src="review.js?v=7a"></script>
 </head>
 <body id="top">
 <header class="topbar">
@@ -113,73 +114,90 @@
 
 </section>
 <section class="wrap block projects" id="cases" aria-labelledby="cases-heading">
-<h2 class="o-h2" id="cases-heading">Как бизнес работает с Пинчиком</h2>
-<p class="subtitle">Команда Outline оформила эти карточки в Пинчике. Результаты учитывают и продвижение на картах.</p>
-<div class="showcase">
-<div class="clients" role="tablist" aria-label="Клиенты"><button role="tab" id="client-aviator" aria-controls="case-aviator" aria-selected="true" tabindex="0">
+<div class="cases-head">
+<h2 id="cases-heading">Кейсы</h2>
+<p>Команда Outline оформила карточки в Пинчике. Результаты включают продвижение на картах.</p>
+</div>
+<div class="csv csv--a showcase">
+<div class="csv__list clients" role="tablist" aria-label="Клиенты"><button class="csv__it" type="button" role="tab" id="client-aviator" aria-controls="case-aviator" aria-selected="true" tabindex="0">
     <img src="client-aviator.webp" alt="" loading="lazy">
-    <span><b>Aviator</b><small>Боксёрский клуб</small></span>
+    <span><b>Aviator Boxing Club</b><small>Боксёрский клуб<span> · Пенза</span></small></span>
   </button>
-<button role="tab" id="client-avtodush" aria-controls="case-avtodush" aria-selected="false" tabindex="-1">
+<button class="csv__it" type="button" role="tab" id="client-avtodush" aria-controls="case-avtodush" aria-selected="false" tabindex="-1">
     <img src="client-avtodush.webp" alt="" loading="lazy">
-    <span><b>Автодуш</b><small>Грузовая автомойка</small></span>
+    <span><b>«Автодуш»</b><small>Грузовая автомойка<span> · МО</span></small></span>
   </button>
-<button role="tab" id="client-alatyr" aria-controls="case-alatyr" aria-selected="false" tabindex="-1">
+<button class="csv__it" type="button" role="tab" id="client-alatyr" aria-controls="case-alatyr" aria-selected="false" tabindex="-1">
     <img src="client-alatyr.webp" alt="" loading="lazy">
-    <span><b>Алатырь</b><small>Банный комплекс</small></span>
+    <span><b>«Алатырь»</b><small>Банный комплекс<span> · МО</span></small></span>
   </button></div>
-<div class="case-frame"><article class="story" id="case-aviator" role="tabpanel" aria-labelledby="client-aviator" >
-    <div class="story-copy">
-      <div class="case-meta"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dumbbell" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"></path><path d="m2.5 21.5 1.4-1.4"></path><path d="m20.1 3.9 1.4-1.4"></path><path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"></path><path d="m9.6 14.4 4.8-4.8"></path></svg> Боксёрский клуб</span><span>Пенза</span></div>
-      <h3>Aviator Boxing Club</h3>
-      <strong>В 3 раза</strong>
-      <p class="metric">больше заявок на тренировки</p>
-      <div class="pin-note">
-        <img src="../looks/comic/map.webp" alt="" width="44" height="50" loading="lazy">
-        <div><b>Что сделали в Пинчике</b><p>Разделили занятия для детей и взрослых, добавили фотографии тренеров.</p></div>
+<div class="csv__card case-frame"><article class="story csv__in" id="case-aviator" role="tabpanel" aria-labelledby="client-aviator" >
+    <div class="csv__body">
+      <div class="csv__tags">
+        <span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M7.5 20v-3.2C5.4 15.7 4 13.6 4 11V9a5 5 0 0 1 5-5h4a6 6 0 0 1 6 6v3.5c0 1.6-.8 2.7-2 3.3V20Z"/><path pathLength="1" d="M4.2 11.5c1.9-.6 3.9.2 4.8 2M7.5 17h9.5"/></svg>Боксёрский клуб</span>
+        <span>Пенза</span><span class="q">с июня 2025</span>
       </div>
-      <p class="work">Команда также запустила рекламу рядом с клубом.</p>
-      <a class="o-btn o-btn--strong" href="https://outlineagency.ru/cases/prodvizhenie-boxcluba-na-yandex-kartakh/" target="_blank" rel="noopener" aria-label="Читать кейс Aviator Boxing Club на сайте Outline">Читать кейс <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+      <h3 class="csv__top"><span>ТОП</span> 1</h3>
+      <p class="csv__cap">в Пензе по всем ключевым запросам</p>
+      <div class="csv__rows">
+        <div class="csv__row"><span class="p">1<small>после</small></span><img src="client-aviator.webp" alt="" loading="lazy"><span><b>Aviator Boxing Club</b><em>Боксёрский клуб</em></span><span class="rt">4,9 ★<small>37 оценок</small></span></div>
+        <div class="csv__row was"><span class="p">7<small>до</small></span><img src="client-aviator.webp" alt="" loading="lazy"><span><b>Aviator Boxing Club</b><em>позиция до начала работы</em></span></div>
+      </div>
+      <table class="csv__tbl"><thead><tr><th>Показатели карточки</th><th class="b">Было</th><th class="a">Стало</th></tr></thead><tbody><tr><td>Записей в месяц</td><td class="b">≈ 15</td><td class="n">45+</td></tr><tr><td>Трафик в месяц</td><td class="b">≈ 1 500</td><td class="n">3 000+</td></tr><tr><td>Просмотров профиля в месяц</td><td class="b">≈ 1 500</td><td class="n">3 000+</td></tr></tbody></table>
+      <div class="csv__ft">
+        <a class="csv__more" href="https://outlineagency.ru/cases/prodvizhenie-boxcluba-na-yandex-kartakh/" target="_blank" rel="noopener" aria-label="Читать кейс Aviator Boxing Club на сайте Outline">Читать кейс <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p>В Пинчике разделили тренировки для детей и взрослых.</p>
+      </div>
     </div>
-    <button class="phone" type="button" aria-haspopup="dialog" aria-label="Увеличить карточку Aviator Boxing Club">
-      <span class="device"><img src="case-aviator.webp" alt="Aviator Boxing Club в Яндекс Картах" loading="lazy"></span>
-      <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize-2" aria-hidden="true"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg> Увеличить карточку</span>
+    <button class="csv__ph phone" type="button" data-title="Aviator Boxing Club" aria-haspopup="dialog" aria-label="Увеличить карточку Aviator Boxing Club">
+      <span class="csv__dev"><span class="mph"><span class="mph__scr"><span class="mph__sb" aria-hidden="true"><span>9:41</span><i></i><span><svg viewBox="0 0 64 12" fill="#0b0b0c"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M29 4.2a8.6 8.6 0 0 1 11.6 0l-1.3 1.4a6.7 6.7 0 0 0-9 0Zm2.6 2.9a4.8 4.8 0 0 1 6.4 0l-1.3 1.4a2.9 2.9 0 0 0-3.8 0Zm3.2 3.4-1.3-1.4a1.9 1.9 0 0 1 2.6 0Z"/><rect x="44.5" y=".5" width="17" height="11" rx="3" fill="none" stroke="#0b0b0c" opacity=".4"/><rect x="46" y="2" width="13" height="8" rx="1.8"/><rect x="62.5" y="4" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></span><span class="mph__view"><img class="" src="case-aviator.webp" alt="Aviator Boxing Club в Яндекс Картах" loading="lazy"></span><span class="mph__home"></span></span></span></span>
+      <span class="cap">Карточка клиента в&nbsp;Яндекс Картах</span>
     </button>
   </article>
-<article class="story" id="case-avtodush" role="tabpanel" aria-labelledby="client-avtodush" hidden>
-    <div class="story-copy">
-      <div class="case-meta"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-truck" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg> Грузовая автомойка</span><span>Московская область</span></div>
-      <h3>Автомойка «Автодуш»</h3>
-      <strong>350–400</strong>
-      <p class="metric">машин в месяц приезжают с карт</p>
-      <div class="pin-note">
-        <img src="../looks/comic/map.webp" alt="" width="44" height="50" loading="lazy">
-        <div><b>Что сделали в Пинчике</b><p>К открытию мойки оформили каталог услуг для грузовиков.</p></div>
+<article class="story csv__in" id="case-avtodush" role="tabpanel" aria-labelledby="client-avtodush" hidden>
+    <div class="csv__body">
+      <div class="csv__tags">
+        <span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M2 16V8h11v8M13 11h4l3 3v2M2 16h18"/><circle pathLength="1" cx="6" cy="18" r="2"/><circle pathLength="1" cx="16.5" cy="18" r="2"/><path pathLength="1" d="M19 2.5c1 1.3 1.6 2.1 1.6 2.8a1.6 1.6 0 0 1-3.2 0c0-.7.6-1.5 1.6-2.8Z"/></svg>Грузовая автомойка</span>
+        <span>Московская область</span><span class="q">январь – июнь 2025</span>
       </div>
-      <p class="work">Outline настроила учёт звонков. Через полгода команда подвела итоги по всем картам.</p>
-      <a class="o-btn o-btn--strong" href="https://outlineagency.ru/cases/prodvizhenie-avtomoiki-na-yandex-kartakh/" target="_blank" rel="noopener" aria-label="Читать кейс Автомойка «Автодуш» на сайте Outline">Читать кейс <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+      <h3 class="csv__top"><span>ТОП</span> 1</h3>
+      <p class="csv__cap">в регионе через полгода после открытия</p>
+      <div class="csv__rows">
+        <div class="csv__row"><span class="p">1<small>после</small></span><img src="client-avtodush.webp" alt="" loading="lazy"><span><b>«Автодуш»</b><em>Грузовая автомойка</em></span><span class="rt">5,0 ★<small>109 оценок</small></span></div>
+        <div class="csv__row was"><span class="p">—<small>до</small></span><img src="client-avtodush.webp" alt="" loading="lazy"><span><b>«Автодуш»</b><em>карточки ещё не было</em></span></div>
+      </div>
+      <table class="csv__tbl"><thead><tr><th>Показатели карточки</th><th class="b">Было</th><th class="a">Стало</th></tr></thead><tbody><tr><td>Машин с карт в месяц</td><td class="b">—</td><td class="n">350–400</td></tr><tr><td>Звонков в месяц</td><td class="b">—</td><td class="n">200–300</td></tr><tr><td>Маршрутов в месяц</td><td class="b">—</td><td class="n">400–500</td></tr></tbody></table>
+      <div class="csv__ft">
+        <a class="csv__more" href="https://outlineagency.ru/cases/prodvizhenie-avtomoiki-na-yandex-kartakh/" target="_blank" rel="noopener" aria-label="Читать кейс Автомойка «Автодуш» на сайте Outline">Читать кейс <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p>В Пинчике оформили услуги мойки для грузовиков.</p>
+      </div>
     </div>
-    <button class="phone" type="button" aria-haspopup="dialog" aria-label="Увеличить карточку Автомойка «Автодуш»">
-      <span class="device"><img src="case-avtodush.webp" alt="Автомойка «Автодуш» в Яндекс Картах" loading="lazy"></span>
-      <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize-2" aria-hidden="true"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg> Увеличить карточку</span>
+    <button class="csv__ph phone" type="button" data-title="Автомойка «Автодуш»" aria-haspopup="dialog" aria-label="Увеличить карточку Автомойка «Автодуш»">
+      <span class="csv__dev"><span class="mph"><span class="mph__scr"><span class="mph__sb" aria-hidden="true"><span>9:41</span><i></i><span><svg viewBox="0 0 64 12" fill="#0b0b0c"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M29 4.2a8.6 8.6 0 0 1 11.6 0l-1.3 1.4a6.7 6.7 0 0 0-9 0Zm2.6 2.9a4.8 4.8 0 0 1 6.4 0l-1.3 1.4a2.9 2.9 0 0 0-3.8 0Zm3.2 3.4-1.3-1.4a1.9 1.9 0 0 1 2.6 0Z"/><rect x="44.5" y=".5" width="17" height="11" rx="3" fill="none" stroke="#0b0b0c" opacity=".4"/><rect x="46" y="2" width="13" height="8" rx="1.8"/><rect x="62.5" y="4" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></span><span class="mph__view"><img class="" src="case-avtodush.webp" alt="Автомойка «Автодуш» в Яндекс Картах" loading="lazy"></span><span class="mph__home"></span></span></span></span>
+      <span class="cap">Карточка клиента в&nbsp;Яндекс Картах</span>
     </button>
   </article>
-<article class="story" id="case-alatyr" role="tabpanel" aria-labelledby="client-alatyr" hidden>
-    <div class="story-copy">
-      <div class="case-meta"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bath" aria-hidden="true"><path d="M10 4 8 6"></path><path d="M17 19v2"></path><path d="M2 12h20"></path><path d="M7 19v2"></path><path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"></path></svg> Банный комплекс</span><span>Московская область</span></div>
-      <h3>Банный комплекс «Алатырь»</h3>
-      <strong>3 983</strong>
-      <p class="metric">маршрута за семь месяцев</p>
-      <div class="pin-note">
-        <img src="../looks/comic/map.webp" alt="" width="44" height="50" loading="lazy">
-        <div><b>Что сделали в Пинчике</b><p>Обновили фотографии комплекса и описания бань.</p></div>
+<article class="story csv__in" id="case-alatyr" role="tabpanel" aria-labelledby="client-alatyr" hidden>
+    <div class="csv__body">
+      <div class="csv__tags">
+        <span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2ZM6.5 19l-1 2M17.5 19l1 2"/><path pathLength="1" d="M12 3l1.2 2.6 2.8.4-2 2 .5 2.8L12 9.5l-2.5 1.3.5-2.8-2-2 2.8-.4Z"/></svg>Банный комплекс</span>
+        <span>Московская область</span><span class="q">март – октябрь 2025</span>
       </div>
-      <p class="work">Команда запустила рекламу на картах. Маршруты считали с 18 марта по 20 октября 2025 года.</p>
-      <a class="o-btn o-btn--strong" href="https://outlineagency.ru/cases/prodvizhenie-premialnoi-bani-na-yandex-kartah/" target="_blank" rel="noopener" aria-label="Читать кейс Банный комплекс «Алатырь» на сайте Outline">Читать кейс <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+      <h3 class="csv__top"><span>ТОП</span> 1</h3>
+      <p class="csv__cap">по ключевым запросам в районе</p>
+      <div class="csv__rows">
+        <div class="csv__row"><span class="p">1<small>после</small></span><img src="client-alatyr.webp" alt="" loading="lazy"><span><b>«Алатырь»</b><em>Банный комплекс</em></span><span class="rt">5,0 ★<small>211 оценок</small></span></div>
+        <div class="csv__row was"><span class="p">—<small>до</small></span><img src="client-alatyr.webp" alt="" loading="lazy"><span><b>«Алатырь»</b><em>низкие позиции в поиске</em></span></div>
+      </div>
+      <table class="csv__tbl"><thead><tr><th>Показатели карточки</th><th class="b">Было</th><th class="a">Стало</th></tr></thead><tbody><tr><td>Переходов в профиль</td><td class="b">—</td><td class="n">115 599</td></tr><tr><td>Построенных маршрутов</td><td class="b">—</td><td class="n">3 983</td></tr><tr><td>Звонков из карточки</td><td class="b">—</td><td class="n">590</td></tr></tbody></table>
+      <div class="csv__ft">
+        <a class="csv__more" href="https://outlineagency.ru/cases/prodvizhenie-premialnoi-bani-na-yandex-kartah/" target="_blank" rel="noopener" aria-label="Читать кейс Банный комплекс «Алатырь» на сайте Outline">Читать кейс <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p>В Пинчике обновили фотографии и описания бань.</p>
+      </div>
     </div>
-    <button class="phone" type="button" aria-haspopup="dialog" aria-label="Увеличить карточку Банный комплекс «Алатырь»">
-      <span class="device"><img src="case-alatyr.webp" alt="Банный комплекс «Алатырь» в Яндекс Картах" loading="lazy"></span>
-      <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize-2" aria-hidden="true"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg> Увеличить карточку</span>
+    <button class="csv__ph phone" type="button" data-title="Банный комплекс «Алатырь»" aria-haspopup="dialog" aria-label="Увеличить карточку Банный комплекс «Алатырь»">
+      <span class="csv__dev"><span class="mph"><span class="mph__scr"><span class="mph__sb" aria-hidden="true"><span>9:41</span><i></i><span><svg viewBox="0 0 64 12" fill="#0b0b0c"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M29 4.2a8.6 8.6 0 0 1 11.6 0l-1.3 1.4a6.7 6.7 0 0 0-9 0Zm2.6 2.9a4.8 4.8 0 0 1 6.4 0l-1.3 1.4a2.9 2.9 0 0 0-3.8 0Zm3.2 3.4-1.3-1.4a1.9 1.9 0 0 1 2.6 0Z"/><rect x="44.5" y=".5" width="17" height="11" rx="3" fill="none" stroke="#0b0b0c" opacity=".4"/><rect x="46" y="2" width="13" height="8" rx="1.8"/><rect x="62.5" y="4" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></span><span class="mph__view"><img class="no-bar" src="case-alatyr.webp" alt="Банный комплекс «Алатырь» в Яндекс Картах" loading="lazy"></span><span class="mph__home"></span></span></span></span>
+      <span class="cap">Карточка клиента в&nbsp;Яндекс Картах</span>
     </button>
   </article></div>
 </div>

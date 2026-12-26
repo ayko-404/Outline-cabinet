@@ -1,6 +1,6 @@
 // Режим сравнения открывается только по ссылке с review=1.
 if (new URLSearchParams(location.search).get('review') === '1') {
-  const previous = location.pathname.endsWith('/v4.html') ? 'v4.html' : 'v5.html'
+  const previous = location.pathname.match(/v[45]\.html$/)?.[0] || 'v6.html'
   const before = location.pathname.endsWith('/' + previous)
   const bar = document.createElement('nav')
   bar.ariaLabel = 'Версия лендинга'
