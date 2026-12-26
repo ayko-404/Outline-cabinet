@@ -1,6 +1,7 @@
 // Режим сравнения открывается только по ссылке с review=1.
 if (new URLSearchParams(location.search).get('review') === '1') {
-  const before = location.pathname.endsWith('/v4.html')
+  const previous = location.pathname.endsWith('/v4.html') ? 'v4.html' : 'v5.html'
+  const before = location.pathname.endsWith('/' + previous)
   const bar = document.createElement('nav')
   bar.ariaLabel = 'Версия лендинга'
   bar.className = 'version-review'
@@ -16,7 +17,7 @@ if (new URLSearchParams(location.search).get('review') === '1') {
     @media (max-width:1100px) {
       body:has(.version-review) { padding-top:46px }
       .version-review { inset:0 0 auto; justify-content:center; border-radius:0; box-shadow:none }
-      body:has(.version-review) .topbar { top:${before ? "0" : "calc(46px + .7rem)"} }
+      body:has(.version-review) .topbar { top:${before && previous === "v4.html" ? "0" : "calc(46px + .7rem)"} }
       body:has(.version-review) .block { scroll-margin-top:9rem }
       body:has(.version-review) .version-review a { padding-block:9px }
     }
@@ -29,7 +30,7 @@ if (new URLSearchParams(location.search).get('review') === '1') {
     if (close) link.ariaLabel = 'Скрыть сравнение'
     else if (old === before) link.setAttribute('aria-current', 'page')
     function setDestination() {
-      const url = new URL(old ? 'v4.html' : './', location.href)
+      const url = new URL(old ? previous : './', location.href)
       url.search = location.search
       if (close) url.searchParams.delete('review')
       const section = [...document.querySelectorAll('main section[id]')].reverse()

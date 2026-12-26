@@ -1,5 +1,28 @@
 const $ = s => document.querySelector(s)
 const all = s => [...document.querySelectorAll(s)]
+const easing = 'cubic-bezier(.23,1,.32,1)'
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+let smooth
+function syncMotion() {
+  smooth?.destroy()
+  smooth = undefined
+  if (reduced.matches) {
+    document.getAnimations().filter(a => a.id === 'arrival').forEach(a => a.cancel())
+    return
+  }
+  if (window.Lenis) {
+    smooth = new Lenis({autoRaf:true, lerp:.1, wheelMultiplier:1, prevent:node => node.id === 'menu' && node.parentElement.classList.contains('open')})
+    if ($('.case-photo').open) smooth.stop()
+  }
+}
+syncMotion()
+reduced.addEventListener('change', syncMotion)
+function scrollSection(node, animate) {
+  if (!smooth) return node.scrollIntoView({behavior:animate && !reduced.matches ? 'smooth' : 'instant'})
+  smooth.resize()
+  const offset = parseFloat(getComputedStyle(node).scrollMarginTop) || 0
+  smooth.scrollTo(node.id === 'top' ? 0 : node, {offset:-offset, immediate:!animate, lerp:.13})
+}
 const params = new URLSearchParams(location.search)
 const offers = JSON.parse($('#offers').textContent)
 const switcher = $('.p-vsw')
@@ -9,6 +32,7 @@ const maps = $('.o-hero__pf').outerHTML + $('.o-ink').outerHTML
 function cover(index){
   const offer = offers[index]
   $('.hero h1').innerHTML = offer.title.replace(' Яндекс Картах',' '+maps).replace(' карточкой',' <br>карточкой').replace(' бизнеса',' бизнеса <br>').replace(' аналитика',' аналитика <br>')
+  headline($('.hero h1'))
   $('.hero .o-lead').textContent = offer.sub
   $('#try span').textContent = offer.cta
   $('#try').href = offer.dest
@@ -22,7 +46,7 @@ choices.slice(0,3).forEach((b,i) => b.onclick = () => {
   cover(i)
   params.set('cover',variants[i])
   history.replaceState(null,'','?'+params)
-  window.scrollTo(0,0)
+  scrollSection($('#top'), true)
 })
 choices[3].onclick = () => {
   switcher.hidden = true
@@ -100,14 +124,14 @@ function navigate(hash,focus=false,fromTabs=false){
     state.activate()
     if(hash==='#guest'||hash==='#demo'||hash==='#draft')changeView(true)
     if(focus) (picker.offsetWidth ? picker : state.tab).focus({preventScroll:true})
-    if(!fromTabs || $('.walkbar').getBoundingClientRect().top<0)state.block.scrollIntoView()
+    if(!fromTabs || $('.walkbar').getBoundingClientRect().top<0)scrollSection(state.block,focus)
   } else if(['#cases','#price','#roles','#tools','#walkthrough','#faq','#top',''].includes(hash)){
     const section = $(hash||'#top')
     if(focus){
       section.tabIndex = -1
       section.focus({preventScroll:true})
     }
-    section.scrollIntoView()
+    scrollSection(section,focus)
   }
 }
 document.addEventListener('click',e=>{
@@ -202,9 +226,11 @@ for(const shot of all('.phone')){
     const img = photo.querySelector('img')
     img.alt = source.alt
     img.src = source.src
+    smooth?.stop()
     photo.showModal()
   }
 }
+photo.onclose = () => smooth?.start()
 photo.querySelector('button').onclick = () => photo.close()
 photo.onclick = e => {
   const box=photo.getBoundingClientRect()
@@ -260,7 +286,6 @@ function orientList() {
 wide.addEventListener('change', orientList)
 orientList()
 
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const tablet = $('.player')
 const floats = all('.o-flo')
 const hero = $('.hero')
@@ -298,25 +323,55 @@ hero.addEventListener('pointermove', event => {
 })
 hero.addEventListener('pointerleave', () => floats.forEach(card => card.style.transform = ''))
 
+function arrive(node, delay = 0, word = false) {
+  const start = {opacity:0,translate:word ? '0 10px' : '0 20px'}
+  if (word) start.filter = 'blur(7px)'
+  node.animate([start, {opacity:1,translate:'0 0',filter:'none'}],
+    {id:'arrival',duration:700,delay,easing,fill:'backwards'})
+}
+function headline(heading) {
+  if (reduced.matches) return
+  // Сохраняем ручные переносы и не разбиваем рукописный акцент.
+  let i = 0
+  for (const child of [...heading.childNodes]) {
+    if (child.nodeType === Node.TEXT_NODE) {
+      const parts = child.data.split(/([ \n\t]+)/).filter(Boolean).map(part => {
+        if (!part.trim()) return part
+        const word = document.createElement('span')
+        word.className = 'motion-word'
+        word.textContent = part
+        return word
+      })
+      child.replaceWith(...parts)
+      for (const part of parts) if (part.nodeType) arrive(part, i++ * 55, true)
+    } else if (child.tagName !== 'BR') {
+      arrive(child, i++ * 55, true)
+    }
+  }
+}
 const reveal = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue
     const node = entry.target
-    node.classList.add('arrived')
     reveal.unobserve(node)
-    if (reduced.matches || node.getBoundingClientRect().top < 0) continue
-    const order = Number(node.dataset.order || 0)
-    node.animate(
-      [{opacity:0,translate:'0 22px'}, {opacity:1,translate:'0 0'}],
-      {duration:560,delay:order * 80,easing:'cubic-bezier(.18,.75,.22,1)',fill:'backwards'}
-    )
+    if (reduced.matches || entry.boundingClientRect.top < 0) continue
+    node.classList.add('arrived')
+    if (node.matches('h2')) headline(node)
+    else arrive(node, Number(node.dataset.delay))
   }
-}, {threshold:0.06})
-for (const node of all('.block > h2,.subtitle,.tool,.roles article,.showcase,.plan-intro,.o-price,.walkbar,.stage,.o-faq__it,.end')) {
-  if (node.matches('.o-grid-3 > *')) {
-    node.dataset.order = [...node.parentElement.children].indexOf(node) % 3
+}, {threshold:0.03})
+const groups = [
+  ['main h2', 0], ['.subtitle, .plan-intro > p, .end p', 210],
+  ['.tool, .roles article', 100, 90], ['.clients, .cost', 90], ['.case-frame', 180],
+  ['.o-price, .walkbar', 120], ['.stage', 200], ['.o-faq__it', 60, 55],
+  ['.end .o-btn, .end img', 180]
+]
+for (const [selector, delay, step = 0] of groups) {
+  for (const node of all(selector)) {
+    const order = [...node.parentElement.children].indexOf(node)
+    node.dataset.delay = delay + step * (order % 3)
+    reveal.observe(node)
   }
-  reveal.observe(node)
 }
 const preview = new IntersectionObserver(([entry]) => {
   tablet.classList.toggle('in-view', entry.isIntersecting)
