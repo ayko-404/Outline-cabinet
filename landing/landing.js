@@ -372,8 +372,8 @@ const reveal = new IntersectionObserver(entries => {
 }, {threshold:0.03})
 const groups = [
   ['main h2', 0], ['.cases-head p, .subtitle, .invite p', 210],
-  ['.tool, .roles article', 100, 90], ['.clients, .cost', 90], ['.case-frame', 180],
-  ['.o-price, .walkbar', 120], ['.stage', 200], ['.fq__it', 60, 55],
+  ['.tool, .roles article', 100, 90], ['.clients', 90], ['.case-frame', 180],
+  ['.walkbar', 120], ['.stage', 200], ['.fq__it', 60, 55],
   ['.invite .o-btn, .island img', 180]
 ]
 for (const [selector, delay, step = 0] of groups) {
