@@ -535,8 +535,8 @@ footer nav{gap:1.5rem;flex-wrap:wrap}
 .bubbles { max-width: 83rem }
 .f1,.f2 { top: 9.8rem }
 .f3,.f4 { top: 19.65rem }
-.f1 { left: 3% }
-.f2 { right: 3% }
+.f1 { left: 2% }
+.f2 { right: 1.65% }
 .f3 { left: 8% }
 .f4 { right: 8% }
 .f3 .o-flo__pic { height: 4.45rem }
@@ -544,7 +544,7 @@ footer nav{gap:1.5rem;flex-wrap:wrap}
 .o-flo__bob { animation-duration: 5s }
 @media (min-width:1101px) and (max-width:1250px) {
   .f1 { left: 2% }
-  .f2 { right: 2% }
+  .f2 { right: 1.65% }
   .f3 { left: 5% }
   .f4 { right: 5% }
 }
@@ -863,4 +863,7 @@ html[data-font=comfortaa] :is(.hero .o-h1,.o-h2) { letter-spacing:-.055em; line-
 @media (max-width:800px) {
   .style-choice div button { display:none }
   .style-choice select { display:block; font:inherit; width:min(35vw,10rem); padding:11px 4px; background:white; color:var(--ink); border:0; border-radius:30px }
+}
+@media (min-width:1101px) {
+  .hero .o-h1:has(.mobile-break) { font-size:min(3.35rem, calc((100vw - 33.25rem) / 14.8)) }
 }
