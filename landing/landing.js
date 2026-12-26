@@ -156,19 +156,36 @@ if (!switcher.hidden) {
 }
 
 const player=$('.player video'), play=$('.play')
+const chapters = $('.chapters')
+chapters.hidden = false
 player.controls=false
 play.hidden=false
-play.onclick=async()=>{
+async function playFrom(time) {
+  $('#tour-info').hidden = true
+  player.currentTime = time
   player.controls=true
   try {
     await player.play()
     player.focus({preventScroll:true})
   } catch {
     player.controls=false
+    $('#tour-info').hidden = false
     $('#tour-info').innerHTML='Не удалось запустить обзор. <a href="#demo">Открыть пример</a>'
   }
 }
-player.onplay=()=>{play.hidden=true}
+play.onclick = () => playFrom(0)
+const segments = all('.chapters button')
+function updateSegment() {
+  const active = segments.findLast(btn => player.currentTime >= Number(btn.dataset.time))
+  segments.forEach(btn => btn.setAttribute('aria-pressed', btn === active))
+}
+segments.forEach(btn => btn.onclick = () => playFrom(Number(btn.dataset.time)))
+player.ontimeupdate = updateSegment
+player.onplay = () => {
+  play.hidden = true
+  $('.player').classList.add('playing')
+  updateSegment()
+}
 player.onpause=()=>{if(!player.ended)player.controls=true}
 document.addEventListener('click',e=>{if(e.target.closest('a')&&!player.paused)player.pause()})
 player.onended=()=>{
@@ -178,7 +195,7 @@ player.onended=()=>{
 }
 
 const photo = $('.case-photo')
-for(const shot of all('.o-case__shot')){
+for(const shot of all('.phone')){
   shot.onclick = () => {
     const source = shot.querySelector('img')
     $('#case-label').textContent = shot.closest('article').querySelector('h3').textContent
@@ -212,3 +229,96 @@ $('#more').onclick=()=>{
   calculate()
 }
 calculate()
+
+const clientTabs = all('.clients button')
+const clientPanels = all('.story')
+clientTabs.forEach((tab, index) => {
+  tab.onclick = () => {
+    clientTabs.forEach((item, i) => {
+      item.setAttribute('aria-selected', i === index)
+      item.tabIndex = i === index ? 0 : -1
+      clientPanels[i].hidden = i !== index
+    })
+  }
+  tab.onkeydown = event => {
+    const last = clientTabs.length - 1
+    const next = {
+      ArrowRight: index + 1, ArrowDown: index + 1, ArrowLeft: index - 1,
+      ArrowUp: index - 1, Home: 0, End: last
+    }[event.key]
+    if (next === undefined) return
+    event.preventDefault()
+    const target = clientTabs.at(next > last ? 0 : next)
+    target.focus()
+    target.click()
+  }
+})
+const wide = matchMedia('(min-width: 961px)')
+function orientList() {
+  $('.clients').setAttribute('aria-orientation', wide.matches ? 'vertical' : 'horizontal')
+}
+wide.addEventListener('change', orientList)
+orientList()
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const tablet = $('.player')
+const floats = all('.o-flo')
+const hero = $('.hero')
+const nav = $('.topbar')
+let frame
+function drawScroll() {
+  frame = null
+  nav.classList.toggle('compact', scrollY > 50)
+  if (reduced.matches) {
+    tablet.style.transform = ''
+    return
+  }
+  const distance = Math.min(420, innerHeight * 0.46)
+  const remaining = Math.max(0, 1 - scrollY / distance)
+  const tilt = remaining * remaining
+  tablet.style.transform = tilt
+    ? 'perspective(1300px) rotateX(' + (tilt * 13) + 'deg) scale(' + (1 - 0.1 * tilt) + ')'
+    : ''
+}
+function queueScroll() {
+  if (!frame) frame = requestAnimationFrame(drawScroll)
+}
+window.addEventListener('scroll', queueScroll, {passive:true})
+window.addEventListener('resize', queueScroll)
+reduced.addEventListener('change', queueScroll)
+drawScroll()
+hero.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse' || reduced.matches || innerWidth <= 1100) return
+  const dx = event.clientX / innerWidth - 0.5
+  const dy = event.clientY / innerHeight - 0.5
+  floats.forEach((card, index) => {
+    const depth = [26, -18, -30, 22][index]
+    card.style.transform = 'translate3d(' + dx * depth + 'px,' + dy * depth + 'px,0)'
+  })
+})
+hero.addEventListener('pointerleave', () => floats.forEach(card => card.style.transform = ''))
+
+const reveal = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue
+    const node = entry.target
+    node.classList.add('arrived')
+    reveal.unobserve(node)
+    if (reduced.matches || node.getBoundingClientRect().top < 0) continue
+    const order = Number(node.dataset.order || 0)
+    node.animate(
+      [{opacity:0,translate:'0 22px'}, {opacity:1,translate:'0 0'}],
+      {duration:560,delay:order * 80,easing:'cubic-bezier(.18,.75,.22,1)',fill:'backwards'}
+    )
+  }
+}, {threshold:0.06})
+for (const node of all('.block > h2,.subtitle,.tool,.roles article,.showcase,.plan-intro,.o-price,.walkbar,.stage,.o-faq__it,.end')) {
+  if (node.matches('.o-grid-3 > *')) {
+    node.dataset.order = [...node.parentElement.children].indexOf(node) % 3
+  }
+  reveal.observe(node)
+}
+const preview = new IntersectionObserver(([entry]) => {
+  tablet.classList.toggle('in-view', entry.isIntersecting)
+}, {threshold:0.35})
+preview.observe(tablet)
