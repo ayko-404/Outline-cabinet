@@ -12,7 +12,7 @@ function syncMotion() {
   }
   if (window.Lenis) {
     smooth = new Lenis({autoRaf:true, lerp:.1, wheelMultiplier:1, prevent:node => node.id === 'menu' && node.parentElement.classList.contains('open')})
-    if ($('dialog[open]')) smooth.stop()
+    if ($('.cs-lb.is-open')) smooth.stop()
   }
 }
 syncMotion()
@@ -90,7 +90,7 @@ for(const bar of all('.tabs')){
     panel.setAttribute('aria-labelledby',tab.id)
     states.set('#'+key,{tab,block:bar.closest("section"),activate:()=>activate(i)})
     tab.onkeydown = e=>{
-      const next = {ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key]
+      const next = {ArrowRight:i+1,ArrowLeft:i-1,ArrowDown:i+1,ArrowUp:i-1,Home:0,End:tabs.length-1}[e.key]
       if(next===undefined)return
       e.preventDefault()
       tabs[(next+tabs.length)%tabs.length].click()
@@ -129,7 +129,7 @@ function navigate(hash,focus=false,fromTabs=false){
     if(hash==='#guest'||hash==='#demo'||hash==='#draft')changeView(true)
     if(focus) (picker.offsetWidth ? picker : state.tab).focus({preventScroll:true})
     if(!fromTabs || $('.walkbar').getBoundingClientRect().top<0)scrollSection(state.block,focus)
-  } else if(['#cases','#price','#roles','#tools','#walkthrough','#faq','#top',''].includes(hash)){
+  } else if(['#cases','#price','#roles','#tools','#walkthrough','#faq','#footer','#final','#top',''].includes(hash)){
     const section = $(hash||'#top')
     if(focus){
       section.tabIndex = -1
@@ -210,25 +210,6 @@ player.onended=()=>{
   play.hidden=false
   $('.player').classList.remove('playing')
   play.setAttribute('aria-label','Посмотреть обзор ещё раз')
-}
-
-const photo = $('.case-photo')
-for(const shot of all('.phone')){
-  shot.onclick = () => {
-    const source = shot.querySelector('img:last-child')
-    $('#case-label').textContent = shot.dataset.title
-    const img = photo.querySelector('img')
-    img.alt = source.alt
-    img.src = source.src
-    smooth?.stop()
-    photo.showModal()
-  }
-}
-photo.onclose = () => smooth?.start()
-photo.querySelector('button').onclick = () => photo.close()
-photo.onclick = e => {
-  const box=photo.getBoundingClientRect()
-  if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)photo.close()
 }
 
 const places = $('#places'), total = $('#total'), unit = Number(total.dataset.price)
@@ -390,10 +371,10 @@ const reveal = new IntersectionObserver(entries => {
   }
 }, {threshold:0.03})
 const groups = [
-  ['main h2', 0], ['.cases-head p, .subtitle, .plan-intro > p, .end p', 210],
+  ['main h2', 0], ['.cases-head p, .subtitle, .invite p', 210],
   ['.tool, .roles article', 100, 90], ['.clients, .cost', 90], ['.case-frame', 180],
-  ['.o-price, .walkbar', 120], ['.stage', 200], ['.o-faq__it', 60, 55],
-  ['.end .o-btn, .end img', 180]
+  ['.o-price, .walkbar', 120], ['.stage', 200], ['.fq__it', 60, 55],
+  ['.invite .o-btn, .island img', 180]
 ]
 for (const [selector, delay, step = 0] of groups) {
   for (const node of all(selector)) {

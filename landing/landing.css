@@ -46,7 +46,7 @@ a:not(.o-btn):hover{color:var(--ocean)}
 .compare{display:flex;margin:0 auto 1rem;justify-content:center;gap:.4rem}
 .compare button{padding:.52rem 1.4rem}
 .compare [aria-pressed=true]{color:var(--ocean);background:var(--tint)}
-.guest img{width:100%;height:9.5rem;border-radius:1rem;display:block;object-fit:cover;object-position:center 55%}
+.guest .compare+img{width:100%;height:9.5rem;border-radius:1rem;display:block;object-fit:cover;object-position:center 55%}
 .guest .food{padding-bottom:0;border:0;min-height:5rem;align-content:start}
 #breakfast{color:var(--ocean);font-weight:590}
 .report table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
@@ -300,21 +300,16 @@ footer nav{gap:1.5rem;flex-wrap:wrap}
 }
 
 /* Кейсы команды и подписка */
-.case-photo button,.quantity button{
+.quantity button{
  display:grid;place-items:center;flex:none;width:2.5rem;height:2.5rem;
  background:var(--surface-subtle);border-radius:var(--radius-pill);transition:background .15s,color .15s
 }
 .projects svg,.quantity svg,.pricing .how svg{width:1.1rem;height:1.1rem}
-.case-photo button:hover,.quantity button:enabled:hover{background:var(--ink);color:var(--paper)}
+.quantity button:enabled:hover{background:var(--ink);color:var(--paper)}
 .pricing .how{font-size:var(--fs-sm);font-weight:500;display:inline-flex;align-items:center;gap:var(--space-2)}
-.case-photo{border:0;border-radius:var(--radius-lg);background:var(--surface-row);max-height:95dvh;padding:var(--space-3);color:var(--text-default)}
-.case-photo::backdrop{background:rgb(15 21 29 / .68)}
-.case-photo>div{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin-bottom:.75rem;font-size:var(--fs-sm)}
-.case-photo img{display:block;max-height:calc(95dvh - 5.25rem);max-width:100%;margin:auto;border-radius:var(--radius-md)}
-html:has(.case-photo[open]){overflow:hidden}
 .pricing{display:grid;grid-template-columns:1.12fr 1fr;gap:var(--space-12);align-items:center;background:var(--surface-subtle);border-radius:var(--radius-xl);padding:var(--space-12)}
-.plan-intro .o-h2{text-align:left}
-.plan-intro p{margin-block:var(--space-5) var(--space-8);color:var(--text-muted);max-width:26rem;font-size:var(--fs-lead)}
+
+
 .pricing .o-price{position:relative;isolation:isolate;padding:var(--space-8);gap:var(--space-4);height:auto}
 .pricing .o-price img{position:absolute;right:5%;top:5%;width:23%;max-width:8rem;height:auto;z-index:-1}
 .pricing .o-price h3{max-width:70%}
@@ -336,11 +331,11 @@ html:has(.case-photo[open]){overflow:hidden}
  .pricing{grid-template-columns:1fr;max-width:37rem;gap:var(--space-6);padding:var(--space-6)}
  .pricing .o-h2{text-align:center}
  .pricing .o-price{padding:var(--space-6)}
- .plan-intro p{margin:1rem auto 1.5rem;text-align:center;font-size:var(--fs-base)}
+
 }
 @media(max-width:530px){
  .pricing{padding:var(--space-6) var(--space-3) var(--space-3);gap:var(--space-6)}
- .plan-intro{padding:0 var(--space-2);font-size:var(--fs-sm)}
+
  .pricing .o-price{padding:var(--space-5) var(--space-4)}
  .pricing .o-price h3{font-size:var(--fs-lead)}
  .pricing .o-price__val{font-size:var(--fs-h4)}
@@ -354,22 +349,22 @@ html:has(.case-photo[open]){overflow:hidden}
 /* Роли и примеры инструментов */
 .roles .o-card{padding:var(--space-3);container-type:inline-size}
 .role-head{display:flex;align-items:center;gap:1rem;padding:1rem;border-radius:var(--radius-md);background:var(--ocean);color:var(--paper)}
-.role-head img{width:5.25rem;height:auto;flex:none;padding:.35rem .35rem 0;background:var(--paper);border-radius:1rem}
+
 .role-head h3{color:inherit;font-weight:650}
 .role-head span{display:block;font-size:var(--fs-lead);margin-block:.28rem .14rem;line-height:1.35}
-.role-head a{display:inline-flex;align-items:center;gap:.22rem;font-size:var(--fs-caption);min-height:1.5rem;color:inherit;text-decoration:underline;text-underline-offset:.18em;text-decoration-color:rgb(255 255 255 / .55)}
-.role-head a:hover{color:var(--paper);text-decoration-color:currentColor}
-.role-head a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-.role-head svg{width:1em;height:1em}
+
+
+
+
 
 @container(max-width:21rem){
  .role-head{padding:.75rem;gap:.75rem}
- .role-head img{width:4.65rem}
+
  .role-head span{font-size:var(--fs-base)}
 }
 @container(max-width:18rem){
  .role-head{padding:.6rem .5rem;gap:.5rem}
- .role-head img{width:3.625rem;border-radius:.85rem;padding:.2rem .2rem 0}
+
  .role-head span{font-size:.875rem;letter-spacing:-.012em}
  .role-head h3.o-h5{font-size:1.15rem}
 }
@@ -377,8 +372,7 @@ html:has(.case-photo[open]){overflow:hidden}
 .tool.o-card{padding:0 0 1.5rem;overflow:hidden}
 .tool h3,.tool p{margin-inline:var(--space-6)}
 .tool h3{margin-block:1.3rem .6rem;display:flex;justify-content:space-between;align-items:center;gap:.35rem}
-.tool h3 svg{color:var(--ocean);width:1.25rem}
-.tool:hover h3{color:var(--ocean)}
+
 .tool p{color:var(--text-muted)}
 .art{height:12rem;display:grid;align-content:center;justify-items:center;gap:.5em;position:relative;isolation:isolate;color:var(--ink);font-weight:550;overflow:hidden}
 .art>div{background:white;border-radius:1em;padding:.95em 1.1em;box-shadow:var(--pop);transition:transform .24s var(--ease-out)}
@@ -408,17 +402,16 @@ html:has(.case-photo[open]){overflow:hidden}
 .t-bars i{width:1.25em;border-radius:.45em;background:linear-gradient(var(--blue-500),#acd4ff);height:45%}
 .t-bars i:nth-child(2){height:62%}.t-bars i:nth-child(4){height:70%}.t-bars i:nth-child(5){height:56%}.t-bars i:nth-child(6){height:84%}.t-bars i:last-child{height:100%}
 .art .t-route{position:absolute;top:17%;left:18%;rotate:-5deg;padding:.55em .85em;font-size:.9em}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.tool:hover .art>div{transform:translateY(-.25em)}}
 
 /* Стоимость и объём работы */
-.cost{margin-top:var(--space-6);display:grid;gap:.75rem}
-.cost>*,.plan-intro .delta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
-.cost>*{background:var(--surface-row);padding:1.2rem;border-radius:var(--radius-md)}
-.cost>div{background:var(--green-100);color:var(--green-700)}
-.cost svg{width:1em;height:1em;vertical-align:-.13em}
-.cost span{width:100%;font-size:var(--fs-sm);font-weight:400;color:var(--dusk)}
-.cost a:hover b{text-decoration:underline}
-.plan-intro .delta{font-size:var(--fs-base);color:var(--ink);max-width:none;margin:1.15rem 1.2rem 0}
+
+
+
+
+
+
+
+
 .delta strong{font:600 var(--fs-h4)/1.2 var(--font-head);letter-spacing:-.03em}
 
 /* Один интерактивный пример */
@@ -470,9 +463,9 @@ html:has(.case-photo[open]){overflow:hidden}
  .walkbar{margin:1rem 0 .65rem}
  .arrows button{width:2.35rem;height:2.35rem}
  .stage article{padding-bottom:1rem}
- .plan-intro .delta{margin:1rem .5rem 0;font-size:.94rem}
- .cost>*{padding:1rem}
- .cost span{font-size:.88rem}
+
+
+
  .arrows svg{width:1rem}
  .sample .access{gap:.65rem}
  .sample .access img{width:3.2rem}
@@ -523,12 +516,6 @@ html:has(.case-photo[open]){overflow:hidden}
 .topbar.compact { translate: 0 -.35rem; box-shadow: 0 8px 26px -9px #0e223433, 0 0 0 1px #1526450a }
 .topbar nav { left: 48%; gap: clamp(.85rem, 1.8vw, 1.8rem) }
 .topbar .o-btn { height: 2.5rem; padding: 0 1.3rem; font-size: .88rem }
-#menu a { position: relative; transition: color .2s ease }
-#menu a::after {
-  content: ""; height: 2px; position: absolute; inset: auto 0 2px;
-  background: var(--ocean); transform: scaleX(0); transition: transform .24s var(--ease-out);
-}
-#menu a:is(:hover, :focus-visible)::after { transform: scaleX(1) }
 .hero { padding: 9.5rem 0 2rem; margin-top: -5.25rem }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
@@ -676,19 +663,19 @@ html:has(.case-photo[open]){overflow:hidden}
 .tool h3,.tool p { margin-inline:1.15rem }
 .tool h3 { font-size:1.15rem; margin-block:.3rem .5rem; font-weight:580 }
 .tool p,.roles p { font-size:.94rem; line-height:1.46; color:#475264 }
-.tool h3 svg { width:1.07rem; transition:transform .28s var(--ease-out) }
+
 .roles article { padding:.85rem; background-color:#fafbfd; background-image:var(--squares) }
 .roles .role-head { padding:.77rem; gap:.77rem; border-radius:1rem; background:#2463cc }
-.roles .role-head img { width:4.3rem; height:4.3rem; border-radius:.8rem; object-fit:contain; object-position:bottom }
+
 .roles article:nth-child(2) .role-head { background:#c84a08 }
 .roles article:nth-child(3) .role-head { background:#098060 }
 .roles .role-head h3 { font-size:1.15rem; letter-spacing:-.02em; font-weight:620 }
 .role-head span { font-size:.94rem; margin:.22rem 0 0; white-space:nowrap }
-.role-head a { font-size:.78rem; min-height:1.25rem }
+
 .roles p { margin:1.12rem .45rem .65rem; color:#293344 }
 @container (max-width:17.5rem) {
   .roles .role-head { padding:.6rem; gap:.6rem }
-  .roles .role-head img { width:3.55rem; height:3.55rem }
+
   .roles .role-head span { font-size:.855rem }
 }
 @media (min-width:851px) and (max-width:1060px) {
@@ -710,18 +697,11 @@ html:has(.case-photo[open]){overflow:hidden}
   .tool:nth-child(even) { transform:rotate(1.05deg) }
   .roles article { padding:.6rem }
 }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .tool.o-card:hover, .tool.o-card:focus-visible, .roles article:hover {
-    transform:translateY(-6px); box-shadow:0 24px 32px -17px #1928443b, 0 5px 10px -5px #19284414;
-  }
-  .tool:hover h3 svg { transform:translate(2px,-2px) }
-  .roles article:hover img { transform:rotate(-4deg) scale(1.05) }
-  .role-head img { transition:transform .4s var(--ease-out) }
-}
+
 
 /* Кейсы. Базовые правила Outline подключены из cases.css. */
 section.block[tabindex="-1"]:focus { outline:none }
-.projects { width:min(92%, 86rem); max-width:none; --case-offset:5.7rem }
+.projects { --case-offset:5.7rem }
 .cases-head { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; align-items:center; margin-bottom:2.5rem }
 .cases-head h2 { font:600 3.25rem/1.02 var(--font-head); letter-spacing:-.045em }
 .cases-head p { font:400 1.0625rem/1.5 var(--font-body); color:var(--text-muted); max-width:30rem; text-wrap:balance }
@@ -833,7 +813,7 @@ section.block[tabindex="-1"]:focus { outline:none }
   .topbar .o-btn { padding-inline:.65rem }
 }
 #tools .o-h2 br { display:initial }
-#tools .subtitle { max-width:min(28rem,96%) }
+
 .motion-word { display:inline-block }
 html.lenis, html.lenis body { height:auto }
 html.lenis { scroll-behavior:auto }
