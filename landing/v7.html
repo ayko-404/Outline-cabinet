@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Пинчик | Ведение карточки бизнеса в Яндекс Картах</title>
+<meta name="description" content="Пинчик помогает вести карточку бизнеса в Яндекс Картах. Посмотрите примеры и кейсы команды Outline. Подписка стоит 4 990 ₽ в месяц за одну точку.">
+<link rel="icon" href="../looks/comic/map.webp">
+<link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="cases.css?v=7a">
+<link rel="stylesheet" href="v7.css">
+<script type="application/json" id="offers">[{"title":"Сервис для управления карточкой в Яндекс Картах","sub":"Пинчик проверит карточку и подготовит описания услуг, новости и ответы на отзывы. Вы решаете, что публиковать.","cta":"Попробовать на примере","dest":"#demo"},{"title":"Ведите карточку бизнеса в Яндекс Картах","sub":"Загрузите прайс, и Пинчик подготовит описания услуг. Посмотрите, что увидят клиенты в карточке.","cta":"Сравнить до и после","dest":"#guest"},{"title":"Ведение и аналитика карточки в Яндекс Картах","sub":"Пинчик покажет, что изменилось за неделю. Сравните позиции в поиске, маршруты и переходы на сайт.","cta":"Открыть пример отчёта","dest":"#week"}]</script>
+<script defer src="lenis.min.js"></script>
+<script defer src="v7.js"></script>
+<script defer src="review.js?v=8a"></script>
+</head>
+<body id="top">
+<header class="topbar">
+<a class="logo" href="#top"><img src="../pinchik.svg" width="130" height="35" alt="Пинчик"><span class="beta">Beta</span></a>
+<nav id="menu" aria-label="Основное меню"><a href="#tools">Возможности</a><a href="#roles">Польза</a><a href="#cases">Кейсы</a><a href="#price">Тариф</a><a href="#connect">Как работает</a><a href="#faq">Вопросы</a></nav>
+<div class="account"><a href="../signin/">Войти</a><a class="o-btn o-btn--strong" href="../signup/">Начать</a><button type="button" class="menu" aria-controls="menu" aria-label="Меню" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+</header>
+<main>
+<section class="hero o-hero">
+<div class="o-hero__in">
+<h1 class="o-h1">Сервис для управления <br>карточкой в <span class="o-hero__pf"><img src="yandex.webp" alt=""></span><span class="o-accent o-ink is-in">Яндекс Картах<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 18Q25 1 158 3L60 17Q161 4 297 10Q220 4 109 10"/></svg></span></h1>
+<p class="o-lead">Пинчик проверит карточку и подготовит описания услуг, новости и ответы на отзывы. Вы решаете, что публиковать.</p>
+<div class="o-hero__cta"><a class="o-btn o-btn--primary" id="try" href="#demo"><span>Попробовать на примере</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div>
+<div class="o-hand"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M48 42C23 47 28 21 35 30C41 40 14 48 6 6M5 16L5 5L16 8"/><path d="M49 42Q17 50 6 6"/></svg><span>без регистрации</span></div>
+</div>
+<figure class="landscape">
+<div class="player">
+<div class="chapters" role="group" aria-label="Разделы видео" hidden>
+<button type="button" data-time="0">Проверка</button>
+<button type="button" data-time="2.5">Услуги</button>
+<button type="button" data-time="7.25">Отзывы</button>
+<button type="button" data-time="12">Позиции</button>
+<button type="button" data-time="14.75">Отчёт</button>
+</div>
+<div class="display">
+<video poster="poster.jpg" playsinline controls preload="none" aria-label="Обзор Пинчика на примере кофейни. Видео без звука" src="tour.mp4"></video>
+<button type="button" class="play" aria-label="Смотреть обзор Пинчика" hidden><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></span></button>
+<div class="preview" aria-hidden="true"><span>Завтраки до 12:00</span><i></i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mouse-pointer-2" aria-hidden="true"><path d="M13.97 15.76a3 3 0 0 1 1.8-1.8l5.71-2.08a1 1 0 0 0-.1-1.8l-17-7a1 1 0 0 0-1.3 1.3l7 17a1 1 0 0 0 1.86-.04z"></path></svg></div>
+</div>
+</div>
+<figcaption id="tour-info" role="status" hidden></figcaption>
+</figure>
+<div class="bubbles" aria-label="Чем поможет Пинчик">
+<div class="o-flo f1"><div class="o-flo__bob"><div class="o-flo__card"><div class="o-flo__body"><b>Проверю карточку</b><span class="checkline"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-exclamation-point lucide-alert-circle lucide-circle-alert" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg> Нет описаний услуг</span><span class="checkline good"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg> Адрес указан</span></div></div></div></div>
+<div class="o-flo f2"><div class="o-flo__bob"><div class="o-flo__card"><div class="o-flo__rev"><div class="o-flo__who"><span class="o-flo__av">А</span><b>Анна</b><span class="o-flo__stars">★★★★★</span></div><p>Лучший раф в районе!</p><b class="o-flo__ans">Помогу с отзывами</b></div></div></div></div>
+<div class="o-flo f3"><div class="o-flo__bob"><div class="o-flo__card"><div class="o-flo__pic"><img src="../photos/syrniki.jpg" draggable="false" alt=""></div><div class="o-flo__body"><b>Опишу услуги</b><span>Завтраки до 12:00</span></div></div></div></div>
+<div class="o-flo f4"><div class="o-flo__bob"><div class="o-flo__card"><div class="o-flo__serp"><div class="o-flo__q"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg> кофейня рядом</div><div class="o-flo__r is-me"><span>9</span><b>Зерно</b><em>★ 4,6</em></div><b>Сравню позиции</b></div></div></div></div>
+</div></section>
+<section class="wrap block tools" id="tools">
+<h2 class="o-h2">6 инструментов <br>в одном кабинете</h2>
+<p class="subtitle">Выберите инструмент, чтобы попробовать его на примере кофейни «Зерно».</p>
+<div class="o-grid-3">
+<a class="o-card tool" href="#demo">
+<div class="art art-demo" aria-hidden="true"><div class="t-list"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg> Адрес и телефон</span><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-exclamation-point lucide-alert-circle lucide-circle-alert" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg> Нет описаний услуг</span></div></div>
+<h3 class="o-h5">Проверка карточки <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></h3><p>Узнайте, чего не хватает в карточке и что стоит исправить первым.</p></a>
+<a class="o-card tool" href="#draft">
+<div class="art art-draft" aria-hidden="true"><div class="t-menu"><img loading="lazy" src="../photos/syrniki.jpg" alt=""><b>Сырники со сметаной</b><span>Завтрак до 12:00</span></div></div>
+<h3 class="o-h5">Каталог услуг <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></h3><p>Загрузите прайс, и Пинчик подготовит описание для каждой услуги.</p></a>
+<a class="o-card tool" href="#features">
+<div class="art art-features" aria-hidden="true"><div class="t-reply"><b>★★★★★</b> Лучший раф!</div><div class="t-reply"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles lucide-stars" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg> Спасибо, Анна!</div></div>
+<h3 class="o-h5">Отзывы клиентов <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></h3><p>Соберите отзывы в одну ленту. Пинчик предложит ответы.</p></a>
+<a class="o-card tool" href="#calendar">
+<div class="art art-calendar" aria-hidden="true"><div class="t-date"><span>Пн<b>7</b></span><span>Вт<b>8</b></span><span>Ср<b>9</b></span><span>Чт<b>10</b></span><span>Пт<b>11</b></span></div><div class="t-post"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-check" aria-hidden="true"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="m9 15 2 2 4-4"></path></svg> История на вторник</div></div>
+<h3 class="o-h5">Календарь публикаций <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></h3><p>Выберите день для новости или истории и следите за публикациями.</p></a>
+<a class="o-card tool" href="#positions">
+<div class="art art-positions" aria-hidden="true"><div class="t-search"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg> кофейня рядом</div><div class="t-pin"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg> 9 место</div></div>
+<h3 class="o-h5">Позиции в поиске <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></h3><p>Узнайте, кто выше вас на Картах по запросам клиентов.</p></a>
+<a class="o-card tool" href="#week">
+<div class="art art-week" aria-hidden="true"><div class="t-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="t-route"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-route" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"></path><circle cx="18" cy="19" r="3"></circle><circle cx="6" cy="5" r="3"></circle></svg> Маршруты</div></div>
+<h3 class="o-h5">Отчёт за неделю <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></h3><p>Сравните маршруты, переходы на сайт и нажатия «Позвонить» за две недели.</p></a>
+</div></section>
+<section class="wrap block roles" id="roles">
+<h2 class="o-h2">Какие задачи Пинчик <br>берёт на себя</h2>
+<div class="o-grid-3">
+<article class="o-card">
+<header class="role-head">
+<img src="marketer-ios.png" width="160" height="160" loading="lazy" alt="">
+<div>
+<h3 class="o-h5">Маркетолог</h3>
+<span>от 50 460 ₽ в месяц</span>
+<a href="https://career.hh.ru/profession/26" target="_blank" rel="noopener" aria-label="Зарплаты на hh.ru · Интернет-маркетолог, Москва">По данным hh.ru <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+</div>
+</header>
+<p>Пинчик сравнит вашу карточку с конкурентами поблизости и подскажет, какие услуги стоит описать подробнее.</p></article>
+<article class="o-card">
+<header class="role-head">
+<img src="writer-ios.png" width="160" height="160" loading="lazy" alt="">
+<div>
+<h3 class="o-h5">Копирайтер</h3>
+<span>от 78 300 ₽ в месяц</span>
+<a href="https://career.hh.ru/profession/76" target="_blank" rel="noopener" aria-label="Зарплаты на hh.ru · Копирайтер, Москва">По данным hh.ru <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+</div>
+</header>
+<p>По вашему прайсу Пинчик опишет услуги, а ещё подготовит новости и ответы на отзывы. Вы проверите тексты перед публикацией.</p></article>
+<article class="o-card">
+<header class="role-head">
+<img src="analyst-ios.png" width="160" height="160" loading="lazy" alt="">
+<div>
+<h3 class="o-h5">Аналитик</h3>
+<span>от 56 550 ₽ в месяц</span>
+<a href="https://career.hh.ru/profession/25" target="_blank" rel="noopener" aria-label="Зарплаты на hh.ru · Маркетинговый аналитик, Москва">По данным hh.ru <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+</div>
+</header>
+<p>Пинчик сравнит две недели в одном отчёте. Вы увидите, стали ли клиенты чаще строить маршрут и переходить на сайт.</p></article>
+</div>
+
+</section>
+<section class="wrap block projects" id="cases" aria-labelledby="cases-heading">
+<div class="cases-head">
+<h2 id="cases-heading">Кейсы</h2>
+<p>Команда Outline оформила карточки в Пинчике. Результаты включают продвижение на картах.</p>
+</div>
+<div class="csv csv--a showcase">
+<div class="csv__list clients" role="tablist" aria-label="Клиенты"><button class="csv__it" type="button" role="tab" id="client-aviator" aria-controls="case-aviator" aria-selected="true" tabindex="0">
+    <img src="client-aviator.webp" alt="" loading="lazy">
+    <span><b>Aviator Boxing Club</b><small>Боксёрский клуб<span> · Пенза</span></small></span>
+  </button>
+<button class="csv__it" type="button" role="tab" id="client-avtodush" aria-controls="case-avtodush" aria-selected="false" tabindex="-1">
+    <img src="client-avtodush.webp" alt="" loading="lazy">
+    <span><b>«Автодуш»</b><small>Грузовая автомойка<span> · МО</span></small></span>
+  </button>
+<button class="csv__it" type="button" role="tab" id="client-alatyr" aria-controls="case-alatyr" aria-selected="false" tabindex="-1">
+    <img src="client-alatyr.webp" alt="" loading="lazy">
+    <span><b>«Алатырь»</b><small>Банный комплекс<span> · МО</span></small></span>
+  </button></div>
+<div class="csv__card case-frame"><article class="story csv__in" id="case-aviator" role="tabpanel" aria-labelledby="client-aviator" >
+    <div class="csv__body">
+      <div class="csv__tags">
+        <span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M7.5 20v-3.2C5.4 15.7 4 13.6 4 11V9a5 5 0 0 1 5-5h4a6 6 0 0 1 6 6v3.5c0 1.6-.8 2.7-2 3.3V20Z"/><path pathLength="1" d="M4.2 11.5c1.9-.6 3.9.2 4.8 2M7.5 17h9.5"/></svg>Боксёрский клуб</span>
+        <span>Пенза</span><span class="q">с июня 2025</span>
+      </div>
+      <h3 class="csv__top"><span>ТОП</span> 1</h3>
+      <p class="csv__cap">в Пензе по всем ключевым запросам</p>
+      <div class="csv__rows">
+        <div class="csv__row"><span class="p">1<small>после</small></span><img src="client-aviator.webp" alt="" loading="lazy"><span><b>Aviator Boxing Club</b><em>Боксёрский клуб</em></span><span class="rt">4,9 ★<small>37 оценок</small></span></div>
+        <div class="csv__row was"><span class="p">7<small>до</small></span><img src="client-aviator.webp" alt="" loading="lazy"><span><b>Aviator Boxing Club</b><em>позиция до начала работы</em></span></div>
+      </div>
+      <table class="csv__tbl"><thead><tr><th>Показатели карточки</th><th class="b">Было</th><th class="a">Стало</th></tr></thead><tbody><tr><td>Записей в месяц</td><td class="b">≈ 15</td><td class="n">45+</td></tr><tr><td>Трафик в месяц</td><td class="b">≈ 1 500</td><td class="n">3 000+</td></tr><tr><td>Просмотров профиля в месяц</td><td class="b">≈ 1 500</td><td class="n">3 000+</td></tr></tbody></table>
+      <div class="csv__ft">
+        <a class="csv__more" href="https://outlineagency.ru/cases/prodvizhenie-boxcluba-na-yandex-kartakh/" target="_blank" rel="noopener" aria-label="Читать кейс Aviator Boxing Club на сайте Outline">Читать кейс <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p>В Пинчике разделили тренировки для детей и взрослых.</p>
+      </div>
+    </div>
+    <button class="csv__ph phone" type="button" data-title="Aviator Boxing Club" aria-haspopup="dialog" aria-label="Увеличить карточку Aviator Boxing Club">
+      <span class="csv__dev"><span class="mph"><span class="mph__scr"><span class="mph__sb" aria-hidden="true"><span>9:41</span><i></i><span><svg viewBox="0 0 64 12" fill="#0b0b0c"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M29 4.2a8.6 8.6 0 0 1 11.6 0l-1.3 1.4a6.7 6.7 0 0 0-9 0Zm2.6 2.9a4.8 4.8 0 0 1 6.4 0l-1.3 1.4a2.9 2.9 0 0 0-3.8 0Zm3.2 3.4-1.3-1.4a1.9 1.9 0 0 1 2.6 0Z"/><rect x="44.5" y=".5" width="17" height="11" rx="3" fill="none" stroke="#0b0b0c" opacity=".4"/><rect x="46" y="2" width="13" height="8" rx="1.8"/><rect x="62.5" y="4" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></span><span class="mph__view"><img class="" src="case-aviator.webp" alt="Aviator Boxing Club в Яндекс Картах" loading="lazy"></span><span class="mph__home"></span></span></span></span>
+      <span class="cap">Карточка клиента в&nbsp;Яндекс Картах</span>
+    </button>
+  </article>
+<article class="story csv__in" id="case-avtodush" role="tabpanel" aria-labelledby="client-avtodush" hidden>
+    <div class="csv__body">
+      <div class="csv__tags">
+        <span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M2 16V8h11v8M13 11h4l3 3v2M2 16h18"/><circle pathLength="1" cx="6" cy="18" r="2"/><circle pathLength="1" cx="16.5" cy="18" r="2"/><path pathLength="1" d="M19 2.5c1 1.3 1.6 2.1 1.6 2.8a1.6 1.6 0 0 1-3.2 0c0-.7.6-1.5 1.6-2.8Z"/></svg>Грузовая автомойка</span>
+        <span>Московская область</span><span class="q">январь – июнь 2025</span>
+      </div>
+      <h3 class="csv__top"><span>ТОП</span> 1</h3>
+      <p class="csv__cap">в регионе через полгода после открытия</p>
+      <div class="csv__rows">
+        <div class="csv__row"><span class="p">1<small>после</small></span><img src="client-avtodush.webp" alt="" loading="lazy"><span><b>«Автодуш»</b><em>Грузовая автомойка</em></span><span class="rt">5,0 ★<small>109 оценок</small></span></div>
+        <div class="csv__row was"><span class="p">—<small>до</small></span><img src="client-avtodush.webp" alt="" loading="lazy"><span><b>«Автодуш»</b><em>карточки ещё не было</em></span></div>
+      </div>
+      <table class="csv__tbl"><thead><tr><th>Показатели карточки</th><th class="b">Было</th><th class="a">Стало</th></tr></thead><tbody><tr><td>Машин с карт в месяц</td><td class="b">—</td><td class="n">350–400</td></tr><tr><td>Звонков в месяц</td><td class="b">—</td><td class="n">200–300</td></tr><tr><td>Маршрутов в месяц</td><td class="b">—</td><td class="n">400–500</td></tr></tbody></table>
+      <div class="csv__ft">
+        <a class="csv__more" href="https://outlineagency.ru/cases/prodvizhenie-avtomoiki-na-yandex-kartakh/" target="_blank" rel="noopener" aria-label="Читать кейс Автомойка «Автодуш» на сайте Outline">Читать кейс <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p>В Пинчике оформили услуги мойки для грузовиков.</p>
+      </div>
+    </div>
+    <button class="csv__ph phone" type="button" data-title="Автомойка «Автодуш»" aria-haspopup="dialog" aria-label="Увеличить карточку Автомойка «Автодуш»">
+      <span class="csv__dev"><span class="mph"><span class="mph__scr"><span class="mph__sb" aria-hidden="true"><span>9:41</span><i></i><span><svg viewBox="0 0 64 12" fill="#0b0b0c"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M29 4.2a8.6 8.6 0 0 1 11.6 0l-1.3 1.4a6.7 6.7 0 0 0-9 0Zm2.6 2.9a4.8 4.8 0 0 1 6.4 0l-1.3 1.4a2.9 2.9 0 0 0-3.8 0Zm3.2 3.4-1.3-1.4a1.9 1.9 0 0 1 2.6 0Z"/><rect x="44.5" y=".5" width="17" height="11" rx="3" fill="none" stroke="#0b0b0c" opacity=".4"/><rect x="46" y="2" width="13" height="8" rx="1.8"/><rect x="62.5" y="4" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></span><span class="mph__view"><img class="" src="case-avtodush.webp" alt="Автомойка «Автодуш» в Яндекс Картах" loading="lazy"></span><span class="mph__home"></span></span></span></span>
+      <span class="cap">Карточка клиента в&nbsp;Яндекс Картах</span>
+    </button>
+  </article>
+<article class="story csv__in" id="case-alatyr" role="tabpanel" aria-labelledby="client-alatyr" hidden>
+    <div class="csv__body">
+      <div class="csv__tags">
+        <span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2ZM6.5 19l-1 2M17.5 19l1 2"/><path pathLength="1" d="M12 3l1.2 2.6 2.8.4-2 2 .5 2.8L12 9.5l-2.5 1.3.5-2.8-2-2 2.8-.4Z"/></svg>Банный комплекс</span>
+        <span>Московская область</span><span class="q">март – октябрь 2025</span>
+      </div>
+      <h3 class="csv__top"><span>ТОП</span> 1</h3>
+      <p class="csv__cap">по ключевым запросам в районе</p>
+      <div class="csv__rows">
+        <div class="csv__row"><span class="p">1<small>после</small></span><img src="client-alatyr.webp" alt="" loading="lazy"><span><b>«Алатырь»</b><em>Банный комплекс</em></span><span class="rt">5,0 ★<small>211 оценок</small></span></div>
+        <div class="csv__row was"><span class="p">—<small>до</small></span><img src="client-alatyr.webp" alt="" loading="lazy"><span><b>«Алатырь»</b><em>низкие позиции в поиске</em></span></div>
+      </div>
+      <table class="csv__tbl"><thead><tr><th>Показатели карточки</th><th class="b">Было</th><th class="a">Стало</th></tr></thead><tbody><tr><td>Переходов в профиль</td><td class="b">—</td><td class="n">115 599</td></tr><tr><td>Построенных маршрутов</td><td class="b">—</td><td class="n">3 983</td></tr><tr><td>Звонков из карточки</td><td class="b">—</td><td class="n">590</td></tr></tbody></table>
+      <div class="csv__ft">
+        <a class="csv__more" href="https://outlineagency.ru/cases/prodvizhenie-premialnoi-bani-na-yandex-kartah/" target="_blank" rel="noopener" aria-label="Читать кейс Банный комплекс «Алатырь» на сайте Outline">Читать кейс <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p>В Пинчике обновили фотографии и описания бань.</p>
+      </div>
+    </div>
+    <button class="csv__ph phone" type="button" data-title="Банный комплекс «Алатырь»" aria-haspopup="dialog" aria-label="Увеличить карточку Банный комплекс «Алатырь»">
+      <span class="csv__dev"><span class="mph"><span class="mph__scr"><span class="mph__sb" aria-hidden="true"><span>9:41</span><i></i><span><svg viewBox="0 0 64 12" fill="#0b0b0c"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M29 4.2a8.6 8.6 0 0 1 11.6 0l-1.3 1.4a6.7 6.7 0 0 0-9 0Zm2.6 2.9a4.8 4.8 0 0 1 6.4 0l-1.3 1.4a2.9 2.9 0 0 0-3.8 0Zm3.2 3.4-1.3-1.4a1.9 1.9 0 0 1 2.6 0Z"/><rect x="44.5" y=".5" width="17" height="11" rx="3" fill="none" stroke="#0b0b0c" opacity=".4"/><rect x="46" y="2" width="13" height="8" rx="1.8"/><rect x="62.5" y="4" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></span><span class="mph__view"><img class="no-bar" src="case-alatyr.webp" alt="Банный комплекс «Алатырь» в Яндекс Картах" loading="lazy"></span><span class="mph__home"></span></span></span></span>
+      <span class="cap">Карточка клиента в&nbsp;Яндекс Картах</span>
+    </button>
+  </article></div>
+</div>
+<dialog class="case-photo" aria-labelledby="case-label">
+<div><strong id="case-label"></strong><button type="button" aria-label="Закрыть" autofocus><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+<img alt="">
+</dialog>
+</section>
+<section class="wrap block pricing" id="price" aria-labelledby="plan-heading">
+<div class="plan-intro">
+<h2 class="o-h2" id="plan-heading">Сколько стоит <br>вести одну карточку?</h2>
+<div class="cost">
+<a href="https://outlineagency.ru/tarify/" target="_blank" rel="noopener"><b>С командой Outline <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></b><strong>19 900 ₽/мес.</strong><span>В тариф «Базовый» входят оформление, продвижение, ответы на отзывы и ведение рекламы.</span></a>
+<div><b>Самостоятельно с Пинчиком</b><strong>4 990 ₽/мес.</strong><span>Пинчик находит ошибки и готовит тексты. Вы проверяете их, публикуете и сами решаете, как продвигать карточку.</span></div>
+</div>
+<p class="delta">Разница за месяц для одной точки <strong>14 910 ₽</strong></p>
+</div>
+<div class="o-card o-price">
+<img src="../looks/comic/shop.webp" width="100" height="100" alt="" loading="lazy">
+<h3 class="o-h5">Подписка на Пинчика</h3>
+<div class="o-price__val">4 990 ₽</div>
+<p>в месяц за одну точку</p>
+<div class="o-price__inc">
+<label for="places">Сколько у вас точек?</label>
+<div class="quantity">
+<button type="button" id="less" aria-label="Убрать одну точку" disabled><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-minus" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+<input id="places" type="number" min="1" step="1" value="1" required inputmode="numeric">
+<button type="button" id="more" aria-label="Добавить одну точку"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>
+</div></div>
+<div class="sum"><span>Итого в месяц</span><output for="places" id="total" data-price="4990" aria-live="polite">4 990 ₽</output></div>
+<a class="o-btn o-btn--primary" href="../signup/">Создать аккаунт <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+<a class="how" href="#connect">Как подключить карточку <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a>
+</div>
+</section>
+<section class="wrap block walkthrough" id="walkthrough">
+<h2 class="o-h2">Как работает Пинчик</h2>
+<p class="subtitle">Данные кофейни «Зерно» вымышлены. Изменения видны только вам.</p>
+<div class="walkbar">
+<div class="tabs" aria-label="Пример работы в Пинчике" role="tablist">
+<a href="#connect"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link" aria-hidden="true"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"></path><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"></path><path d="m9 15 6-6"></path></svg> Подключение</a>
+<a href="#demo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks" aria-hidden="true"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path></svg> Проверка</a>
+<a href="#draft"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"></path></svg> Услуги</a>
+<a href="#features"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg> Отзывы</a>
+<a href="#calendar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days" aria-hidden="true"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></svg> Публикации</a>
+<a href="#positions"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg> Позиции</a>
+<a href="#week"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-column lucide-bar-chart-3" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg> Отчёт</a>
+</div>
+<select aria-label="Выберите пример"></select>
+<div class="arrows"><button type="button" aria-label="Предыдущий пример"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button type="button" aria-label="Следующий пример"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></div>
+</div>
+<div class="stage">
+<article data-panel="connect">
+<div class="copy"><h3>Подключите карточку</h3><p>Вставьте ссылку из Яндекс Карт. Проверьте название и адрес. Затем по подсказке Пинчика выдайте доступ в Яндекс Бизнесе. Для этого понадобится аккаунт владельца.</p><a class="o-btn" href="#demo">Посмотреть проверку <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div>
+<div class="sample"><div class="access"><img src="yandex.webp" alt="Яндекс Карты"><span>···· <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> ····</span><img src="../looks/comic/map.webp" loading="lazy" alt="Пинчик"></div><div class="event"><img src="../photos/zal.jpg" loading="lazy" alt=""><div><b>Кофейня «Зерно»</b><p>Москва, ул. Лесная, 5</p></div></div><div class="linked"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg> Доступ подтверждён</div></div>
+</article>
+<article data-panel="demo">
+<div class="copy"><h3>Что стоит исправить?</h3><p>У шести блюд в меню есть цена, но нет описания. Гости не знают, когда заканчивается завтрак. Выберите задачу из списка или посмотрите, как Пинчик дополнит меню.</p><a class="o-btn" href="#draft">Подготовить описание <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div>
+<div class="sample checklist"><div class="sampletitle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks" aria-hidden="true"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path></svg> Проверка карточки</div>
+<a class="issue" href="#draft"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"></path></svg></i><span>У 6 блюд нет описания</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+<a class="issue" href="#features"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-messages-square" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"></path></svg></i><span>4 отзыва без ответа</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+<a class="issue" href="#calendar"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days" aria-hidden="true"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></svg></i><span>Последняя новость 4 месяца назад</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+</div></article>
+<article data-panel="draft">
+<div class="copy"><h3>Меню глазами гостя</h3><p>Пинчик добавил в описание время завтрака из анкеты кофейни. Сравните, как изменилась карточка блюда.</p><p id="verdict">Теперь гость знает, что в 11:30 ещё можно заказать сырники.</p><a class="o-btn" href="#features">Ответить на отзыв <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div>
+<div class="sample guest"><div class="compare" aria-label="Сравнить меню" role="group"><button aria-pressed="false">Было</button><button aria-pressed="true">Стало</button></div><img loading="lazy" src="../photos/zal.jpg" alt="Кофейня «Зерно»"><div class="food"><b>Сырники со сметаной</b><strong>340 ₽</strong><span id="breakfast">Завтрак до 12:00</span></div></div>
+</article>
+<article data-panel="features">
+<div class="copy"><h3>Ответить на отзыв</h3><p>Пинчик соберёт отзывы в одной ленте и предложит ответы. Откройте черновик для Анны и поправьте текст.</p></div>
+<div class="sample replies">
+<div class="author"><i>А</i><b>Анна</b><span aria-label="5 звёзд">★★★★★</span></div>
+<p>Лучший раф в районе, и бариста помнит, что я беру на овсяном. Спасибо!</p>
+<form id="answer">
+<label for="reply">Черновик ответа</label>
+<p id="saved">Анна, спасибо! Передадим бариста. Ему будет приятно. Ждём вас за рафом на овсяном.</p>
+<textarea data-lenis-prevent id="reply" rows="3" maxlength="500" hidden></textarea>
+<div aria-live="polite" id="message"></div>
+<div class="formbuttons"><button class="o-btn o-btn--strong o-btn--sm" type="button" id="edit">Изменить ответ</button><button class="o-btn o-btn--strong o-btn--sm" id="save" hidden>Сохранить</button><button type="button" id="cancel" hidden>Отмена</button><button type="reset">Вернуть исходный текст</button></div>
+</form>
+</div>
+</article>
+<article data-panel="calendar">
+<div class="copy"><h3>Запланировать публикацию</h3><p>Подготовьте новость или историю заранее, добавьте фото и выберите день. В календаре видно, что уже вышло и что ждёт публикации.</p></div>
+<div class="sample"><div class="sampletitle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days" aria-hidden="true"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></svg> Декабрь 2026</div>
+<div class="days"><span>Пн<b>7</b></span><span class="active">Вт<b>8</b></span><span>Ср<b>9</b></span><span>Чт<b>10</b></span><span>Пт<b>11</b></span><span>Сб<b>12</b></span><span>Вс<b>13</b></span></div>
+<div class="event"><img src="../photos/bar.jpg" loading="lazy" alt=""><div><b>Завтраки до 12</b><p>История · Запланировано</p></div></div></div>
+</article>
+<article data-panel="positions">
+<div class="copy"><h3>Сравнить позиции</h3><p>Посмотрите, на каком месте ваша карточка по запросу «кофейня рядом» и кто из соседей показывается выше.</p></div>
+<div class="sample ranking"><div class="sampletitle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg> кофейня рядом</div><div class="event"><img loading="lazy" src="../photos/vitrina.jpg" alt=""><b>Кофейня «Утро»</b><strong>2 место</strong></div><div class="event"><img loading="lazy" src="../photos/zal.jpg" alt=""><b>Кофейня «Зерно»</b><strong>9 место</strong></div></div>
+</article>
+<article data-panel="week">
+<div class="copy"><h3>Клиенты чаще строили маршрут</h3><p>Пинчик сравнит две недели и покажет, что вы успели сделать. В «Зерне» ответили на два отзыва и выпустили новость. Маршрутов стало на 14 больше, а переходов на сайт на два меньше.</p><a class="o-btn" href="#price">Рассчитать стоимость <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></a></div>
+<div class="sample report"><div class="sampletitle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-no-axes-column lucide-bar-chart-2" aria-hidden="true"><path d="M5 21v-6"></path><path d="M12 21V3"></path><path d="M19 21V9"></path></svg> Действия в карточке</div>
+<table><thead><tr><th>Показатель</th><th>23–29.11</th><th>30.11–06.12</th></tr></thead><tbody>
+<tr><th>Нажатия «Позвонить»</th><td>22</td><td>41</td></tr><tr><th>Маршруты</th><td>112</td><td>126</td></tr><tr><th>Переходы на сайт</th><td>60</td><td>58</td></tr></tbody></table>
+<p>Нажатие «Позвонить» ещё не означает, что разговор состоялся.</p></div>
+</article>
+
+
+</div></section>
+<section class="wrap block questions" id="faq"><h2 class="o-h2">Частые вопросы</h2><div class="o-faq"><details class="o-faq__it" name="faq"><summary>Можно посмотреть, как всё работает, без регистрации?<i></i></summary><p>Да. В примере можно дополнить меню кофейни, изменить ответ на отзыв и открыть отчёт. Для проверки своего бизнеса понадобятся аккаунт и доступ к карточке. <a href="#demo">Открыть пример</a></p></details>
+<details class="o-faq__it" name="faq"><summary>Если у меня уже есть прайс, его нужно вводить заново?<i></i></summary><p>Можно взять услуги из карточки или загрузить прайс из файла. Проверьте названия и цены, прежде чем готовить описания.</p></details>
+<details class="o-faq__it" name="faq"><summary>Зачем Пинчику доступ к Яндекс Бизнесу?<i></i></summary><p>Он нужен для работы с вашей карточкой. Например, чтобы отправить ответ на отзыв или получить статистику за неделю.</p></details>
+<details class="o-faq__it" name="faq"><summary>Можно поправить ответ перед отправкой?<i></i></summary><p>Да. Откройте черновик и нажмите «Изменить». Когда текст будет готов, нажмите «Отправить».</p></details>
+<details class="o-faq__it" name="faq"><summary>Нажатия «Позвонить» показывают, сколько было звонков?<i></i></summary><p>В отчёте видно, сколько раз люди нажали на кнопку. Узнать по этому числу, состоялся ли разговор, нельзя.</p></details></div></section>
+<section class="wrap end">
+<div><h2 class="o-h2">Проверьте свою карточку <br>в Яндекс Картах</h2><p>Пинчик подскажет, что добавить в карточку, чтобы клиентам было проще выбрать вас.</p><div class="account"><a class="o-btn o-btn--primary" href="../signup/">Создать аккаунт <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="../signin/">Войти</a></div></div>
+<img loading="lazy" src="../looks/comic/arcade.webp" alt="Пинчик показывает дорогу в ветклинику">
+</section></main>
+<footer class="wrap"><a class="logo" href="#top"><img src="../pinchik.svg" alt="Пинчик" width="130" height="35"><span class="beta">Beta</span></a><nav aria-label="Навигация в подвале"><a href="#tools">Возможности</a><a href="#roles">Польза</a><a href="#cases">Кейсы</a><a href="#price">Тариф</a><a href="#connect">Как работает</a><a href="#faq">Вопросы</a></nav><a href="#top">Наверх <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></a></footer>
+<div class="p-vsw" role="group" aria-label="Варианты первого экрана" hidden><span>Обложка</span><button>А</button><button>Б</button><button>В</button><button aria-label="Скрыть варианты"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+</body></html>

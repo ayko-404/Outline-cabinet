@@ -12,7 +12,7 @@ function syncMotion() {
   }
   if (window.Lenis) {
     smooth = new Lenis({autoRaf:true, lerp:.1, wheelMultiplier:1, prevent:node => node.id === 'menu' && node.parentElement.classList.contains('open')})
-    if ($('.case-photo').open) smooth.stop()
+    if ($('dialog[open]')) smooth.stop()
   }
 }
 syncMotion()
@@ -32,6 +32,10 @@ const maps = $('.o-hero__pf').outerHTML + $('.o-ink').outerHTML
 function cover(index){
   const offer = offers[index]
   $('.hero h1').innerHTML = offer.title.replace(' Яндекс Картах',' '+maps).replace(' карточкой',' <br>карточкой').replace(' бизнеса',' бизнеса <br>').replace(' аналитика',' аналитика <br>')
+  if (index === 0) {
+    const heading = $('.hero h1')
+    heading.innerHTML = heading.innerHTML.replace('для управления','для <br class="mobile-break">управления').replace('карточкой в ','карточкой <br class="mobile-break">в ')
+  }
   headline($('.hero h1'))
   $('.hero .o-lead').textContent = offer.sub
   $('#try span').textContent = offer.cta
@@ -180,13 +184,11 @@ if (!switcher.hidden) {
 }
 
 const player=$('.player video'), play=$('.play')
-const chapters = $('.chapters')
-chapters.hidden = false
 player.controls=false
 play.hidden=false
-async function playFrom(time) {
+play.onclick = async () => {
   $('#tour-info').hidden = true
-  player.currentTime = time
+  player.currentTime = 0
   player.controls=true
   try {
     await player.play()
@@ -197,24 +199,16 @@ async function playFrom(time) {
     $('#tour-info').innerHTML='Не удалось запустить обзор. <a href="#demo">Открыть пример</a>'
   }
 }
-play.onclick = () => playFrom(0)
-const segments = all('.chapters button')
-function updateSegment() {
-  const active = segments.findLast(btn => player.currentTime >= Number(btn.dataset.time))
-  segments.forEach(btn => btn.setAttribute('aria-pressed', btn === active))
-}
-segments.forEach(btn => btn.onclick = () => playFrom(Number(btn.dataset.time)))
-player.ontimeupdate = updateSegment
 player.onplay = () => {
   play.hidden = true
   $('.player').classList.add('playing')
-  updateSegment()
 }
 player.onpause=()=>{if(!player.ended)player.controls=true}
 document.addEventListener('click',e=>{if(e.target.closest('a')&&!player.paused)player.pause()})
 player.onended=()=>{
   player.controls=false
   play.hidden=false
+  $('.player').classList.remove('playing')
   play.setAttribute('aria-label','Посмотреть обзор ещё раз')
 }
 
@@ -413,3 +407,82 @@ const preview = new IntersectionObserver(([entry]) => {
   tablet.classList.toggle('in-view', entry.isIntersecting)
 }, {threshold:0.35})
 preview.observe(tablet)
+
+// Демо из примеров лендинга. Ввод данных и запросы к сервису не нужны.
+const chat = $('#chat')
+const ask = $('.ask-pinchik')
+ask.hidden = false
+ask.onclick = () => {
+  if (!player.paused) player.pause()
+  smooth?.stop()
+  chat.showModal()
+}
+chat.onclose = () => smooth?.start()
+chat.querySelector('button').onclick = () => chat.close()
+chat.onclick = e => {
+  if (e.target.closest('a')) {
+    chat.close()
+    smooth?.start()
+  } else if (e.target === chat) {
+    const box = chat.getBoundingClientRect()
+    if (e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom) chat.close()
+  }
+}
+for (const prompt of all('.prompts button')) {
+  prompt.onclick = () => {
+    const question = document.createElement('p')
+    question.textContent = prompt.textContent
+    const reply = $('#'+prompt.dataset.answer+'-example').content.cloneNode(true)
+    if (prompt.dataset.answer === 'reply') reply.querySelector('p').textContent = saved.textContent
+    $('.chat-answer').replaceChildren(question,reply)
+    for (const other of all('.prompts button')) other.hidden = other === prompt
+    $('.chat-answer a').focus({preventScroll:true})
+    chat.scrollTop = 0
+  }
+}
+
+// Выбор на стенде живёт только в адресе. Смена шрифта не прерывает видео.
+if (params.get('style') === '1') {
+  const panel = document.createElement('aside')
+  panel.className = 'style-choice'
+  panel.ariaLabel = 'Варианты оформления'
+  const root = document.documentElement
+  const updateUrl = () => history.replaceState(null,'',location.pathname+(params.size?'?'+params:'')+location.hash)
+  for (const [key,label,options] of [
+    ['font','Заголовки',{nunito:'Nunito',rounded:'M PLUS Rounded',comfortaa:'Comfortaa',original:'Было'}],
+    ['extra','Над видео',{chat:'Чат',strip:'Строка',video:'Только видео'}]
+  ]) {
+    const group = document.createElement('div')
+    group.role = 'group'
+    group.setAttribute('aria-label',label)
+    const select = document.createElement('select')
+    select.setAttribute('aria-label',label)
+    const choose = value => {
+      root.dataset[key] = select.value = value
+      for (const item of group.querySelectorAll('button')) item.setAttribute('aria-pressed',item.value===value)
+    }
+    const change = value => {
+      choose(value)
+      params.set(key,value)
+      updateUrl()
+    }
+    for (const [value,name] of Object.entries(options)) {
+      const button = document.createElement('button')
+      button.value = value
+      button.textContent = name
+      button.onclick = () => change(value)
+      group.append(button)
+      select.add(new Option(value==='rounded'?'M PLUS':name,value))
+    }
+    select.onchange = () => change(select.value)
+    group.append(select)
+    choose(root.dataset[key])
+    panel.append(group)
+  }
+  const close = document.createElement('button')
+  close.textContent = '×'
+  close.setAttribute('aria-label','Скрыть выбор оформления')
+  close.onclick = () => { panel.remove(); params.delete('style'); updateUrl() }
+  panel.append(close)
+  document.body.append(panel)
+}
