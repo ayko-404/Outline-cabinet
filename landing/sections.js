@@ -155,15 +155,13 @@
     const {key,to}=select.dataset
     const apply=()=>{
       document.documentElement.dataset[key]=select.value
-      const bar=$('.walkbar .tabs')
-      bar.ariaOrientation=getComputedStyle(bar).flexDirection==='column'?'vertical':'horizontal'
     }
     if([...select.options].some(o=>o.value===params.get(key))) select.value=params.get(key)
     apply()
     select.onchange=()=>{
       const url=new URL(location.href)
       url.searchParams.set(key,select.value)
-      url.hash=to==='walkthrough' ? $('.tabs [aria-selected=true]').hash : to
+      url.hash=to
       history.replaceState(null,'',url)
       apply()
       scrollSection($('#'+to),true)

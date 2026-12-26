@@ -61,7 +61,7 @@ const states = new Map()
 const comparison = all('.compare button')
 function changeView(after){
   comparison.forEach((b,i)=>b.setAttribute('aria-pressed',i===Number(after)))
-  $('#breakfast').hidden = !after
+  for(const description of all('.menu-item p')) description.hidden = !after
   $('#verdict').textContent = after?'Теперь гость знает, что в 11:30 ещё можно заказать сырники.':'Время завтрака не указано. Гостю придётся уточнить его у кофейни.'
 }
 comparison.forEach((b,i)=>b.onclick=()=>changeView(i===1))
@@ -72,6 +72,8 @@ for(const bar of all('.tabs')){
   function activate(i){
     picker.selectedIndex=i
     const selected=tabs[i]
+    picker.parentNode.querySelector('svg')?.remove()
+    picker.before(selected.querySelector('svg').cloneNode(true))
     bar.scrollLeft = selected.offsetLeft - (bar.clientWidth-selected.offsetWidth)/2
     tabs.forEach((t,n)=>{
       t.setAttribute('aria-selected',i===n)
@@ -101,14 +103,6 @@ for(const bar of all('.tabs')){
   activate(0)
 }
 states.set('#guest',states.get('#draft'))
-all('.arrows button').forEach((arrow,index)=>{
-  arrow.onclick=()=>{
-    const tabs=all('.tabs a')
-    const current=tabs.findIndex(tab=>tab.getAttribute('aria-selected')==='true')
-    tabs[(current+tabs.length+(index ? 1 : -1))%tabs.length].click()
-    arrow.focus({preventScroll:true})
-  }
-})
 function setMenu(active){
   $('.menu').setAttribute('aria-expanded',active)
   $('.topbar').classList.toggle('open',active)

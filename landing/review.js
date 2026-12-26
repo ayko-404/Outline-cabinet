@@ -1,7 +1,7 @@
 // Сравнение версий или только двух начертаний Nunito.
 const reviewMode = new URLSearchParams(location.search).get('review')
 if (reviewMode === '1' || reviewMode === 'weight') {
-  const previous = location.pathname.match(/v[45678]\.html$/)?.[0] || 'v9.html'
+  const previous = location.pathname.match(/v(?:[4-9]|10)\.html$/)?.[0] || 'v10.html'
   const before = location.pathname.endsWith('/' + previous)
   const bar = document.createElement('nav')
   bar.ariaLabel = 'Версия лендинга'
