@@ -26,20 +26,10 @@ function scrollSection(node, animate) {
 const params = new URLSearchParams(location.search)
 const offers = JSON.parse($('#offers').textContent)
 const switcher = $('.p-vsw')
-if(params.has("compare")) $(".topbar").after(switcher)
 const choices = all('.p-vsw button')
-const maps = $('.o-hero__pf').outerHTML + $('.o-ink').outerHTML
+headline($('.hero h1'))
 function cover(index){
-  const offer = offers[index]
-  $('.hero h1').innerHTML = offer.title.replace(' Яндекс Картах',' '+maps).replace(' карточкой',' <br>карточкой').replace(' бизнеса',' бизнеса <br>').replace(' аналитика',' аналитика <br>')
-  if (index === 0) {
-    const heading = $('.hero h1')
-    heading.innerHTML = heading.innerHTML.replace('для управления','для <br class="mobile-break">управления').replace('карточкой в ','карточкой <br class="mobile-break">в ')
-  }
-  headline($('.hero h1'))
-  $('.hero .o-lead').textContent = offer.sub
-  $('#try span').textContent = offer.cta
-  $('#try').href = offer.dest
+  $('.hero .o-lead').textContent = offers[index]
   choices.slice(0,3).forEach((b,i) => b.setAttribute('aria-pressed',i===index))
 }
 const variants = ['a','b','c']
@@ -50,7 +40,7 @@ choices.slice(0,3).forEach((b,i) => b.onclick = () => {
   cover(i)
   params.set('cover',variants[i])
   history.replaceState(null,'','?'+params)
-  scrollSection($('#top'), true)
+  if(scrollY > 0) scrollSection($('#top'), true)
 })
 choices[3].onclick = () => {
   switcher.hidden = true
@@ -171,11 +161,29 @@ $('#answer').onsubmit = e=>{
   edit(false)
   $('#message').textContent='Сохранено только в примере'
 }
-if (!switcher.hidden) {
-  const updateSwitcher = () => switcher.classList.toggle('away',scrollY>$('.landscape').offsetTop)
-  updateSwitcher()
-  window.addEventListener('scroll',updateSwitcher,{passive:true})
-}
+const start = $('#try')
+const dock = document.createElement('div')
+dock.className = 'start-dock'
+const pinned = start.cloneNode(true)
+pinned.removeAttribute('id')
+dock.append(pinned)
+document.body.append(dock)
+
+// На коротких экранах кнопка может оказаться ниже первого экрана.
+// Показываем её копию только после прохода оригинала за шапку.
+let passedStart = false
+let atFooter = false
+const bottomActions = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.target === start) {
+      passedStart = !entry.isIntersecting && entry.boundingClientRect.bottom <= (entry.rootBounds?.top ?? 56) + 1
+    } else atFooter = entry.isIntersecting
+  }
+  dock.classList.toggle('visible', passedStart && !atFooter)
+  switcher.classList.toggle('away', passedStart)
+}, { rootMargin: '-56px 0px 0px' })
+bottomActions.observe(start)
+bottomActions.observe($('#footer'))
 
 const player=$('.player video'), play=$('.play')
 player.controls=false
