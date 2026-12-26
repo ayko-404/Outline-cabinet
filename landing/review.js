@@ -1,5 +1,6 @@
-// Режим сравнения открывается только по ссылке с review=1.
-if (new URLSearchParams(location.search).get('review') === '1') {
+// Сравнение версий или только двух начертаний Nunito.
+const reviewMode = new URLSearchParams(location.search).get('review')
+if (reviewMode === '1' || reviewMode === 'weight') {
   const previous = location.pathname.match(/v[456]\.html$/)?.[0] || 'v7.html'
   const before = location.pathname.endsWith('/' + previous)
   const bar = document.createElement('nav')
@@ -32,6 +33,12 @@ if (new URLSearchParams(location.search).get('review') === '1') {
     function setDestination() {
       const url = new URL(old ? previous : './', location.href)
       url.search = location.search
+      if (reviewMode === 'weight') {
+        url.pathname = location.pathname
+        url.searchParams.delete('review')
+        link.href = url.href
+        return
+      }
       if (close) url.searchParams.delete('review')
       const section = [...document.querySelectorAll('main section[id]')].reverse()
         .find(el => el.getBoundingClientRect().top < innerHeight * 0.45)
@@ -41,7 +48,12 @@ if (new URLSearchParams(location.search).get('review') === '1') {
     }
     setDestination()
     link.addEventListener('click', event => {
-      if (link.hasAttribute('aria-current')) event.preventDefault()
+      if (reviewMode === 'weight' && !close) {
+        event.preventDefault()
+        document.documentElement.style.setProperty('--round-weight',old ? '800' : '700')
+        bar.querySelector('[aria-current]')?.removeAttribute('aria-current')
+        link.setAttribute('aria-current','page')
+      } else if (link.hasAttribute('aria-current')) event.preventDefault()
       else setDestination()
     })
     bar.append(link)

@@ -847,7 +847,7 @@ html.lenis { scroll-behavior:auto }
 }
 
 /* Округлые заголовки. Рукописный акцент остаётся в Caveat. */
-[data-font=nunito] { --round-face:'Nunito'; --round-weight:800 }
+[data-font=nunito] { --round-face:'Nunito'; --round-weight:700 }
 [data-font=rounded] { --round-face:'M PLUS Rounded 1c'; --round-weight:800 }
 [data-font=comfortaa] { --round-face:'Comfortaa'; --round-weight:700 }
 html[data-font]:not([data-font=original]) :is(.hero .o-h1,.o-h2,.cases-head h2,.o-h5,.stage .copy h3) {
