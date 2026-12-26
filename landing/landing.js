@@ -24,29 +24,8 @@ function scrollSection(node, animate) {
   smooth.scrollTo(node.id === 'top' ? 0 : node, {offset:-offset, immediate:!animate, lerp:.13})
 }
 const params = new URLSearchParams(location.search)
-const offers = JSON.parse($('#offers').textContent)
-const switcher = $('.p-vsw')
-const choices = all('.p-vsw button')
 headline($('.hero h1'))
-function cover(index){
-  $('.hero .o-lead').textContent = offers[index]
-  choices.slice(0,3).forEach((b,i) => b.setAttribute('aria-pressed',i===index))
-}
-const variants = ['a','b','c']
-cover(Math.max(variants.indexOf(params.get('cover')),0))
 if(params.has('wire'))document.documentElement.classList.add('wire')
-switcher.hidden = !params.has('compare')
-choices.slice(0,3).forEach((b,i) => b.onclick = () => {
-  cover(i)
-  params.set('cover',variants[i])
-  history.replaceState(null,'','?'+params)
-  if(scrollY > 0) scrollSection($('#top'), true)
-})
-choices[3].onclick = () => {
-  switcher.hidden = true
-  params.delete('compare')
-  history.replaceState(null,'',location.pathname+(params.size?'?'+params:'')+location.hash)
-}
 const states = new Map()
 const comparison = all('.compare button')
 function changeView(after){
@@ -180,7 +159,6 @@ const bottomActions = new IntersectionObserver(entries => {
     } else atFooter = entry.isIntersecting
   }
   dock.classList.toggle('visible', passedStart && !atFooter)
-  switcher.classList.toggle('away', passedStart)
 }, { rootMargin: '-56px 0px 0px' })
 bottomActions.observe(start)
 bottomActions.observe($('#footer'))

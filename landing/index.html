@@ -16,10 +16,9 @@
   const previewFont = new URLSearchParams(location.search).get('font')
   document.documentElement.dataset.font = ['rounded','comfortaa','original'].includes(previewFont) ? previewFont : 'nunito'
 </script>
-<link rel="stylesheet" href="landing.css?v=12a">
-<script type="application/json" id="offers">["Узнайте, кто выше вас в поиске. Пинчик сравнит вас с конкурентами и подскажет, что добавить в карточку.","Загрузите прайс, и Пинчик соберёт каталог. Клиенты увидят цены и описания услуг прямо на Картах.","Пока вы заняты клиентами, Пинчик пишет новости, описывает услуги и готовит ответы на отзывы."]</script>
+<link rel="stylesheet" href="landing.css?v=12b">
 <script defer src="lenis.min.js"></script>
-<script defer src="landing.js?v=12a"></script>
+<script defer src="landing.js?v=12b"></script>
 <link rel="stylesheet" href="sections.css?v=12a">
 <script defer src="sections.js?v=12a"></script>
 <script defer src="review.js?v=12a"></script>
@@ -34,7 +33,7 @@
 <section class="hero o-hero">
 <div class="o-hero__in">
 <h1 class="o-h1">Простой сервис для <br class="mobile-break">управления <br>карточкой <br class="mobile-break">в <span class="o-hero__pf"><img src="yandex.webp" alt=""></span><span class="o-accent o-ink is-in">Яндекс Картах<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 18Q25 1 158 3L60 17Q161 4 297 10Q220 4 109 10"/></svg></span></h1>
-<p class="o-lead">Узнайте, кто выше вас в поиске. Пинчик сравнит вас с конкурентами и подскажет, что добавить в карточку.</p>
+<p class="o-lead">Пока вы заняты клиентами, Пинчик пишет новости, описывает услуги и готовит ответы на отзывы.</p>
 <div class="o-hero__cta"><a class="o-btn o-btn--primary start-link" id="try" href="../signup/"><svg class="start-flame" viewBox="0 0 28 30" aria-hidden="true"><path fill="#ffcf62" d="M12.1 1.4c-.5-.4-1.3 0-1.2.7C11.7 10 2.4 11.6 2.4 19a11.5 11.5 0 0 0 23-.1c0-4.1-1.9-8.2-5.3-10.9-.5-.4-1.2-.1-1.2.5a7 7 0 0 1-1.4 4c.2-4.8-2.2-8.7-5.4-11.1Z"/><path fill="#fff" d="M13.2 12.6c.8 5-5.7 6.7-5.7 11.1 0 3.5 2.8 6.1 6.4 6.1 3.8 0 6.6-2.9 6.5-6.5-.1-4.2-3-7.9-6.2-11.1-.4-.4-1.1-.2-1 .4Z"/></svg><span>Начать бесплатно</span></a></div>
 <div class="o-hand"><a href="#demo">Пример без регистрации <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
 </div>
@@ -438,5 +437,4 @@
 <label>Финал<select data-key="cta" data-to="final"><option value="city">Город</option><option value="sky" selected>Небо</option><option value="pin">Маяк</option></select></label>
 <label>Подвал<select data-key="foot" data-to="footer"><option value="color">Коралл</option><option value="light" selected>Сияние</option></select></label>
 <button type="button" aria-label="Скрыть варианты"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></aside>
-<div class="p-vsw" role="group" aria-label="Варианты описания" hidden><span>Описание</span><button>А</button><button>Б</button><button>В</button><button aria-label="Скрыть варианты"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
 </body></html>
