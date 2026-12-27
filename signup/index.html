@@ -2,13 +2,22 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Old links from saved landing pages should open the current cabinet, too.
+      const base = '/Outline-cabinet/'
+      const entry = location.pathname.slice(base.length).replace(/(\/)?index\.html$|\/$/, '')
+      if (['', 'signin', 'signup'].includes(entry) && !location.hash &&
+          [...new URLSearchParams(location.search).keys()].every(key => key === 'v')) {
+        location.replace(base + 'compare/' + location.search + '#/' + entry)
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" href="/Outline-cabinet/favicon.svg" type="image/svg+xml" />
     <title>Пинчик — кабинет клиента · прототип</title>
-    <script type="module" crossorigin src="/Outline-cabinet/assets/index-DnRVSZW5.js"></script>
+    <script type="module" crossorigin src="/Outline-cabinet/assets/index-CHSl8NB3.js"></script>
     <link rel="modulepreload" crossorigin href="/Outline-cabinet/assets/rolldown-runtime-BLXQ4ufn.js">
-    <link rel="stylesheet" crossorigin href="/Outline-cabinet/assets/index-DKIfsHbu.css">
+    <link rel="stylesheet" crossorigin href="/Outline-cabinet/assets/index-BuvmBrao.css">
   </head>
   <body>
     <div id="root"></div>
